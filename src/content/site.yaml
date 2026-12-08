@@ -5,8 +5,24 @@ title:
 tagline:
   fr: Java & TypeScript · Spring Boot · Angular · NestJS
   en: Java & TypeScript · Spring Boot · Angular · NestJS
-# Shown in the code card of the hero.
+# Stack listed on the social preview image (scripts/og-image.mjs).
 heroStack: [Java, TypeScript, Spring Boot, Angular, NestJS]
+# Diagram in the hero: how code goes from commit to production. Same format as project diagrams.
+heroDiagram:
+  title: { fr: Du commit à la production, en: From commit to production }
+  nodes:
+    - { id: code, label: Code, sub: Java · TypeScript, x: 0, y: 0 }
+    - { id: tests, label: Tests, sub: JUnit · Mockito, x: 0, y: 50 }
+    - { id: ci, label: GitLab CI/CD, sub: SonarQube, x: 0, y: 100 }
+    - { id: docker, label: Docker, sub: { fr: image, en: image }, x: 100, y: 100 }
+    - { id: k8s, label: Kubernetes, sub: Vault, x: 100, y: 50 }
+    - { id: cloud, label: Cloud, sub: IBM Cloud · Azure, x: 100, y: 0 }
+  edges:
+    - { from: code, to: tests, label: push }
+    - { from: tests, to: ci }
+    - { from: ci, to: docker, label: build }
+    - { from: docker, to: k8s, label: deploy }
+    - { from: k8s, to: cloud }
 location:
   fr: Paris, France
   en: Paris, France
@@ -21,7 +37,7 @@ links:
   - label: Email
     url: mailto:anesabdelli6662@gmail.com
     icon: mail
-cv:
+cv:   # small link in the footer
   file: /cv/Anes_ABDELLI_CV.pdf
   label:
     fr: Télécharger mon CV (PDF)
@@ -39,23 +55,31 @@ seo:
 theme:
   accent: "#7C5CFF"    # main colour (buttons, highlights)
   accent2: "#22D3EE"   # second colour of the gradients
+# Page sections, in order. enabled: false hides one; nav: false keeps it out of the top menu.
+# "journey" groups education, languages and volunteering in one compact block;
+# education / languages / volunteering can also be shown as separate sections instead.
 sections:
   - { id: hero, enabled: true }
-  - { id: about, enabled: true }
-  - { id: experience, enabled: true }
   - { id: projects, enabled: true }
-  - { id: skills, enabled: true }
-  - { id: education, enabled: true }
-  - { id: languages, enabled: true }
-  - { id: volunteering, enabled: true }
+  - { id: experience, enabled: true }
+  - { id: about, enabled: true }
+  - { id: skills, enabled: true, nav: false }
+  - { id: journey, enabled: true, nav: false }
+  - { id: education, enabled: false }
+  - { id: languages, enabled: false }
+  - { id: volunteering, enabled: false }
   - { id: contact, enabled: true }
-# Big statement at the top of the About section, then the paragraph.
+# Sentence under the name in the hero.
 aboutLead:
   fr: Je conçois des services backend et des applications complètes, de l'architecture jusqu'au déploiement.
   en: I design backend services and full applications, from architecture all the way to deployment.
+# Big statement at the top of the About section, then the paragraph below it.
+aboutStatement:
+  fr: Une architecture claire, des tests qui protègent, une livraison automatisée.
+  en: Clear architecture, tests that protect, automated delivery.
 about:
   fr: >-
-    Software Engineer chez BNP Paribas depuis septembre 2025, en alternance avec un Bac+5 à l'ESIEE-IT x B-School
+    Ingénieur logiciel chez BNP Paribas depuis septembre 2025, en alternance avec un Bac+5 à l'ESIEE-IT x B-School
     by BNP Paribas. Au quotidien, je développe des services backend en TypeScript (NestJS) et des automatisations
     en Python, livrés par CI/CD GitLab sur Docker et Kubernetes. En dehors de l'entreprise, je construis des
     applications complètes en Java avec Spring Boot et Angular, avec une attention particulière à l'architecture,

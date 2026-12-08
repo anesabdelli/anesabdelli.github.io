@@ -20,7 +20,7 @@
       - Résolution d'incidents, débogage et rétro-ingénierie d'API (Python, TypeScript, PowerShell) au sein d'une équipe Agile Scrum.
     en:
       - Backend services and REST APIs in TypeScript (Node.js, NestJS) and Python, covered by tests, containerised and deployed through CI/CD.
-      - Automation robots managing the lifecycle of 300+ internal software products through 3 APIs, including Microsoft Graph, fully automating daily operations that used to be manual.
+      - Automation bots managing the lifecycle of 300+ internal software products through 3 APIs, including Microsoft Graph, fully automating daily operations that used to be manual.
       - Automated daily reports that turn technical errors into concrete actions; automations presented to other teams for their own manual tasks.
       - Migration of on-premise APIs and jobs to IBM Cloud with GitLab CI/CD, Kubernetes and secrets management (HashiCorp Vault).
       - Incident resolution, debugging and API reverse engineering (Python, TypeScript, PowerShell) in an Agile Scrum team.

@@ -80,7 +80,14 @@ body { @apply bg-bg font-sans text-ink antialiased; text-rendering: optimizeLegi
 .border-gradient {
   border: 1px solid transparent;
   background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box,
-    linear-gradient(135deg, color-mix(in oklab, var(--accent) 70%, transparent), var(--c-line) 40%, var(--c-line) 60%, color-mix(in oklab, var(--accent2) 70%, transparent)) border-box;
+    linear-gradient(135deg, color-mix(in oklab, var(--accent) 28%, var(--c-line)), var(--c-line) 45%, color-mix(in oklab, var(--accent2) 28%, var(--c-line))) border-box;
+  box-shadow: 0 1px 2px rgba(11, 11, 18, 0.04), 0 12px 32px -18px rgba(11, 11, 18, 0.18);
+  transition: background .3s, box-shadow .3s, transform .3s;
+}
+.dark .border-gradient { box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 24px 60px -30px rgba(0,0,0,0.8); }
+.border-gradient:hover {
+  background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box,
+    linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 30%, var(--c-line)) 50%, var(--accent2)) border-box;
 }
 
 /* Cursor spotlight on cards (position set by a tiny script) */
@@ -101,6 +108,7 @@ body { @apply bg-bg font-sans text-ink antialiased; text-rendering: optimizeLegi
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .packet { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }

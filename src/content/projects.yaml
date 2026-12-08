@@ -1,5 +1,17 @@
 - id: chuken
-  flow: [Angular, Spring Boot, PostgreSQL, Azure]   # boxes of the diagram on the card, left to right
+  # Architecture diagram on the card. x / y = position of the box in % of the drawing (0 = left/top edge, 100 = right/bottom edge).
+  diagram:
+    nodes:
+      - { id: web, label: Angular, sub: { fr: front, en: client }, x: 0, y: 50 }
+      - { id: api, label: Spring Boot, sub: { fr: cœur hexagonal, en: hexagonal core }, x: 50, y: 50 }
+      - { id: db, label: PostgreSQL, x: 100, y: 0 }
+      - { id: blob, label: Azure Blob, sub: documents, x: 100, y: 50 }
+      - { id: pay, label: Stripe, sub: { fr: remboursements, en: reimbursements }, x: 100, y: 100 }
+    edges:
+      - { from: web, to: api, label: REST }
+      - { from: api, to: db, label: JPA }
+      - { from: api, to: blob, label: SDK }
+      - { from: api, to: pay, label: API }
   name: Chuken
   subtitle:
     fr: Plateforme d'assurance santé animale
@@ -9,7 +21,7 @@
     en: An insurance platform (quotes, contracts, claims, solidarity fund) built by an Agile Scrum team on a multi-module hexagonal architecture, deployed on Azure.
   highlights:
     fr:
-      - Architecture hexagonale multi-module, équipe Agile Scrum (sprints, dailys, Jira).
+      - Architecture hexagonale multi-module, équipe Agile Scrum (sprints, daily meetings, Jira).
       - Parcours sinistres de bout en bout, de l'API Spring Boot aux écrans Angular, avec remboursement Stripe et contrôle d'accès Spring Security.
       - Tests JUnit 5 et Mockito, couverture JaCoCo ; CI/CD GitLab (SonarCloud), Docker, déploiement continu sur Azure, documents sur Azure Blob Storage.
     en:
@@ -28,7 +40,22 @@
   visible: true
 
 - id: eventbyte
-  flow: [Keycloak, Spring Boot, RabbitMQ, Redis, Stripe]   # boxes of the diagram on the card, left to right
+  diagram:
+    nodes:
+      - { id: kc, label: Keycloak, sub: OAuth2, x: 0, y: 0 }
+      - { id: api, label: Spring Boot, sub: API, x: 0, y: 50 }
+      - { id: mq, label: RabbitMQ, sub: { fr: réservations, en: bookings }, x: 50, y: 50 }
+      - { id: worker, label: { fr: Consommateur, en: Consumer }, sub: { fr: idempotent, en: idempotent }, x: 100, y: 50 }
+      - { id: redis, label: Redis, sub: { fr: stock · Lua, en: stock · Lua }, x: 100, y: 0 }
+      - { id: pg, label: PostgreSQL, x: 100, y: 100 }
+      - { id: stripe, label: Stripe, sub: { fr: paiement, en: payment }, x: 0, y: 100 }
+    edges:
+      - { from: kc, to: api, label: JWT }
+      - { from: api, to: mq, label: AMQP }
+      - { from: mq, to: worker }
+      - { from: worker, to: redis, label: { fr: atomique, en: atomic } }
+      - { from: worker, to: pg }
+      - { from: stripe, to: api, label: webhook }
   name: EventByte
   subtitle:
     fr: Backend de billetterie d'événements
@@ -54,7 +81,16 @@
   visible: true
 
 - id: hackathon-project0
-  flow: [Python, Ollama, LLM]   # boxes of the diagram on the card, left to right
+  diagram:
+    nodes:
+      - { id: q, label: Question, x: 0, y: 50 }
+      - { id: guard, label: { fr: Prompt système, en: System prompt }, sub: { fr: domaine anime, en: anime domain }, x: 50, y: 50 }
+      - { id: llm, label: Ollama, sub: { fr: LLM local, en: local LLM }, x: 100, y: 0 }
+      - { id: no, label: { fr: Refus, en: Refusal }, sub: { fr: hors périmètre, en: out of scope }, x: 100, y: 100 }
+    edges:
+      - { from: q, to: guard }
+      - { from: guard, to: llm, label: { fr: dans le domaine, en: in scope } }
+      - { from: guard, to: no }
   name: Hackathon Project0
   badge:
     fr: 1re place
@@ -71,14 +107,13 @@
       - "Chatbot spécialisé sur un LLM exécuté en local (Ollama) : prompt système et restriction de domaine (anime), refus des questions hors périmètre, aucune donnée envoyée vers un service externe."
     en:
       - Timed algorithms and data structures challenges against the other teams.
-      - Specialised chatbot on a locally run LLM (Ollama) - system prompt and domain restriction (anime), out-of-scope questions refused, no data sent to any external service.
-  stack: [Python, Algorithms, LLM, Ollama]
+      - "Specialised chatbot on a locally run LLM (Ollama): system prompt and domain restriction (anime), out-of-scope questions refused, no data sent to any external service."
+  stack: [Python, { fr: Algorithmique, en: Algorithms }, LLM, Ollama]
   links: []
   featured: true
   visible: true
 
 - id: socialapp
-  flow: [Spring Boot, SSE, PostgreSQL]   # boxes of the diagram on the card, left to right
   name: SocialApp
   subtitle:
     fr: API de messagerie temps réel
@@ -96,7 +131,6 @@
   visible: true
 
 - id: angular-banking-app
-  flow: [Angular, Guards, Interceptor]   # boxes of the diagram on the card, left to right
   name: Angular Banking App
   subtitle:
     fr: Front-end de banque en ligne
@@ -114,7 +148,6 @@
   visible: true
 
 - id: job-tracker
-  flow: [Angular, Spring Boot, PostgreSQL]   # boxes of the diagram on the card, left to right
   name: Job Application Tracker
   subtitle:
     fr: Suivi de candidatures (kanban)

@@ -1,0 +1,63 @@
+---
+// Compact "Background" block: education, languages and volunteering together.
+import SectionHeading from './SectionHeading.astro';
+import { getEducation, getLanguages, getVolunteering, getUi } from '../lib/content';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; title: string; index?: number }
+const { lang, id, index } = Astro.props;
+const ui = await getUi();
+const education = await getEducation();
+const languages = await getLanguages();
+const volunteering = await getVolunteering();
+const label = (k: string) => t(ui.sectionTitles[k], lang);
+---
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
+  <SectionHeading id={id} title={t(ui.sectionTitles.journey, lang)} index={index} />
+  <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+    {education.length > 0 && (
+      <div data-reveal>
+        <h3 class="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">{label('education')}</h3>
+        <ol class="relative space-y-8 border-l border-line pl-7">
+          {education.map((e) => (
+            <li class="relative">
+              <span class="absolute -left-[33px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent-text bg-bg" aria-hidden="true"></span>
+              <p class="font-mono text-xs text-muted">{e.start} — {e.end}</p>
+              <h4 class="mt-1.5 font-display text-lg font-semibold leading-snug text-ink">{t(e.degree, lang)}</h4>
+              <p class="mt-1 text-sm text-accent-text">{[e.school, t(e.location, lang)].filter(Boolean).join(' · ')}</p>
+              {e.details && <p class="mt-2 text-sm leading-relaxed text-muted">{t(e.details, lang)}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
+    <div class="space-y-12">
+      {languages.length > 0 && (
+        <div data-reveal style="--d:100ms">
+          <h3 class="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">{label('languages')}</h3>
+          <dl class="divide-y divide-line border-y border-line">
+            {languages.map((l) => (
+              <div class="flex items-baseline justify-between gap-4 py-3.5">
+                <dt class="font-display text-lg font-medium text-ink">{t(l.name, lang)}</dt>
+                <dd class="font-mono text-sm text-muted">{t(l.level, lang)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      {volunteering.length > 0 && (
+        <div data-reveal style="--d:160ms">
+          <h3 class="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">{label('volunteering')}</h3>
+          <ul class="space-y-5">
+            {volunteering.map((v) => (
+              <li>
+                <h4 class="font-display text-lg font-semibold text-ink">{v.organisation}</h4>
+                <p class="mt-1 text-sm text-accent-text">{[t(v.location, lang), v.since && `${t(ui.since, lang)} ${v.since}`].filter(Boolean).join(' · ')}</p>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{t(v.description, lang)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+</section>

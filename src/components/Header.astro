@@ -6,7 +6,7 @@ interface Props { lang: Lang; showNav?: boolean }
 const { lang, showNav = true } = Astro.props;
 const site = await getSite();
 const ui = await getUi();
-const sections = showNav ? (await getSections()).filter((s) => s.id !== 'hero') : [];
+const sections = showNav ? (await getSections()).filter((s) => s.id !== 'hero' && s.nav) : [];
 const titleOf = (s: (typeof sections)[number]) =>
   s.title ? t(s.title, lang) : s.kind === 'custom' ? t(s.custom.title, lang) : t(ui.sectionTitles[s.id], lang);
 const other = otherLang(lang);
@@ -15,34 +15,34 @@ const other = otherLang(lang);
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-bg/70 py-2 pl-2 pr-2 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] backdrop-blur-xl">
     <a href={homePath(lang)} class="flex items-center gap-2.5 rounded-full pr-3 text-ink" aria-label={site.name}>
       <img src="/favicon.svg" alt="" width="36" height="36" class="h-9 w-9 rounded-[10px]" />
-      <span class="hidden font-display text-[0.95rem] font-semibold tracking-tight sm:inline">{site.name}</span>
+      <span class="hidden whitespace-nowrap font-display text-[0.95rem] font-semibold tracking-tight sm:inline">{site.name}</span>
     </a>
     <nav aria-label="Navigation" class="flex items-center gap-1">
       {sections.length > 0 && (
-        <ul class="hidden lg:flex lg:items-center">
+        <ul class="hidden md:flex md:items-center">
           {sections.map((s) => (
-            <li><a href={`#${s.id}`} data-nav={s.id} class="rounded-full px-3 py-2 text-[0.82rem] text-muted transition-colors hover:text-ink data-[active=true]:bg-raised data-[active=true]:text-ink">{titleOf(s)}</a></li>
+            <li><a href={`#${s.id}`} data-nav={s.id} class="whitespace-nowrap rounded-full px-3 py-2 text-[0.85rem] text-muted transition-colors hover:text-ink aria-[current=true]:bg-raised aria-[current=true]:text-ink">{titleOf(s)}</a></li>
           ))}
         </ul>
       )}
-      <span class="mx-1 hidden h-5 w-px bg-line lg:block" aria-hidden="true"></span>
+      <span class="mx-1 hidden h-5 w-px bg-line md:block" aria-hidden="true"></span>
       <a href={homePath(other)} data-lang-switch hreflang={other} lang={other} class="rounded-full px-3 py-2 font-mono text-xs font-medium text-muted hover:bg-raised hover:text-ink" aria-label={`${other.toUpperCase()} · ${t(ui.switchLanguage, lang)}`}>{other.toUpperCase()}</a>
       <button type="button" id="theme-toggle" class="rounded-full p-2.5 text-muted hover:bg-raised hover:text-ink" aria-label={t(ui.toggleTheme, lang)}>
         <span class="dark:hidden"><Icon name="moon" class="h-4 w-4" /></span>
         <span class="hidden dark:inline"><Icon name="sun" class="h-4 w-4" /></span>
       </button>
       {sections.length > 0 && (
-        <button type="button" id="menu-toggle" class="rounded-full p-2.5 text-muted hover:bg-raised hover:text-ink lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label={t(ui.nav.menu, lang)}>
+        <button type="button" id="menu-toggle" class="rounded-full p-2.5 text-muted hover:bg-raised hover:text-ink md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label={t(ui.nav.menu, lang)}>
           <Icon name="menu" class="h-4 w-4" />
         </button>
       )}
     </nav>
   </div>
   {sections.length > 0 && (
-    <div id="mobile-menu" class="mx-auto mt-2 hidden max-w-6xl rounded-3xl border border-line bg-bg/95 p-2 backdrop-blur-xl lg:hidden">
+    <div id="mobile-menu" class="mx-auto mt-2 hidden max-w-6xl rounded-3xl border border-line bg-bg/95 p-2 backdrop-blur-xl md:hidden">
       <ul>
-        {sections.map((s, i) => (
-          <li><a href={`#${s.id}`} class="flex items-baseline gap-4 rounded-2xl px-4 py-3 font-display text-lg text-ink hover:bg-raised"><span class="font-mono text-xs text-accent-text">{String(i + 1).padStart(2, '0')}</span>{titleOf(s)}</a></li>
+        {sections.map((s) => (
+          <li><a href={`#${s.id}`} class="block rounded-2xl px-4 py-3 font-display text-lg text-ink hover:bg-raised">{titleOf(s)}</a></li>
         ))}
       </ul>
     </div>
@@ -66,13 +66,14 @@ const other = otherLang(lang);
     a.addEventListener('click', () => { if (location.hash) a.href = a.pathname + location.hash; });
   });
   // Highlight the section currently on screen in the menu.
+  // Every section is observed; only those in the menu get highlighted, others clear it.
   const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')].map((a) => [a.dataset.nav, a]));
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
-      links.forEach((a) => a.removeAttribute('data-active'));
-      links.get(e.target.id)?.setAttribute('data-active', 'true');
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      links.get(e.target.id)?.setAttribute('aria-current', 'true');
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  links.forEach((_, id) => { const el = id && document.getElementById(id); if (el) io.observe(el); });
+  document.querySelectorAll('main > section[id]').forEach((el) => io.observe(el));
 </script>

@@ -7,9 +7,9 @@ interface Props { lang: Lang; id: string; title: string; index?: number }
 const { lang, id, title, index } = Astro.props;
 const items = await getExperience();
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
   <SectionHeading id={id} title={title} index={index} />
   <ol class="-mx-5 space-y-2 sm:-mx-8">
-    {items.map((item, i) => <ExperienceItem lang={lang} item={item} n={i + 1} />)}
+    {items.map((item) => <ExperienceItem lang={lang} item={item} />)}
   </ol>
 </section>

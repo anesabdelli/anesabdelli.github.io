@@ -5,15 +5,15 @@ import { t, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; id: string; title: string; index?: number }
 const { lang, id, title, index } = Astro.props;
 const site = await getSite();
-const text = t(site.about, lang);
-// First sentence stands out, the rest is softer.
-const cut = text.search(/[.!?]\s/);
-const lead = cut > 0 ? text.slice(0, cut + 1) : text;
-const rest = cut > 0 ? text.slice(cut + 2) : '';
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
   <SectionHeading id={id} title={title} index={index} />
-  <p class="max-w-5xl font-display text-[clamp(1.4rem,2.6vw,2.15rem)] font-medium leading-[1.45] tracking-tight text-muted" data-reveal>
-    <span class="text-ink">{lead}</span> {rest}
-  </p>
+  <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+    {site.aboutStatement && (
+      <p class="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-semibold leading-[1.12] tracking-tight text-ink" data-reveal>
+        {t(site.aboutStatement, lang)}
+      </p>
+    )}
+    <p class="max-w-[65ch] text-lg leading-[1.8] text-muted lg:pt-2" data-reveal style="--d:120ms">{t(site.about, lang)}</p>
+  </div>
 </section>

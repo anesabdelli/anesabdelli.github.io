@@ -9,9 +9,9 @@ const site = await getSite();
 const ui = await getUi();
 const input = 'w-full rounded-xl border border-line bg-bg px-4 py-3 text-ink';
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
   <div class="border-gradient relative overflow-hidden rounded-[2rem] px-6 py-16 sm:px-14 sm:py-24" data-reveal>
-    <div class="pointer-events-none absolute inset-0 -z-0" aria-hidden="true">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
       <div class="aurora aurora-1 -left-20 -top-24 h-72 w-72"></div>
       <div class="aurora aurora-2 -bottom-24 right-0 h-72 w-72"></div>
     </div>
@@ -32,7 +32,6 @@ const input = 'w-full rounded-xl border border-line bg-bg px-4 py-3 text-ink';
         {site.links.filter((l) => l.icon !== 'mail').map((l) => (
           <LinkButton href={l.url} lang={lang} icon={l.icon ?? 'external'}>{t(l.label, lang)}</LinkButton>
         ))}
-        <LinkButton href={site.cv.file} lang={lang} icon="download" download>{t(site.cv.label, lang)}</LinkButton>
       </div>
       {site.contactForm.endpoint && (
         <form action={site.contactForm.endpoint} method="POST" class="mt-12 grid max-w-xl gap-4">

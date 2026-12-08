@@ -16,6 +16,7 @@ sectionTitles:
   experience: { fr: Expérience, en: Experience }
   projects: { fr: Projets, en: Projects }
   otherProjects: { fr: Autres projets, en: Other projects }
+  journey: { fr: Parcours, en: Background }
   skills: { fr: Compétences, en: Skills }
   education: { fr: Formation, en: Education }
   languages: { fr: Langues, en: Languages }

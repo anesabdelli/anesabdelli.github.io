@@ -13,8 +13,8 @@
 - id: le-havre
   school: Université Le Havre Normandie
   degree:
-    fr: Licence Informatique (diplômé)
-    en: Bachelor's degree in Computer Science (graduated)
+    fr: Licence Informatique
+    en: Bachelor's degree in Computer Science
   start: "2024"
   end: "2025"
   details:
@@ -24,8 +24,8 @@
 - id: batna-2
   school: Université Mustapha Ben Boulaïd, Batna 2
   degree:
-    fr: Licence Informatique, Systèmes d'information (diplômé)
-    en: Bachelor's degree in Computer Science, Information Systems (graduated)
+    fr: Licence Informatique, Systèmes d'information
+    en: Bachelor's degree in Computer Science, Information Systems
   start: "2021"
   end: "2024"
   details:

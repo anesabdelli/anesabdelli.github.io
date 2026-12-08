@@ -69,7 +69,7 @@ const jsonLd = {
   </head>
   <body class="relative min-h-screen">
     <div class="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[110vh]" aria-hidden="true"></div>
-    <a href="#main" class="sr-only z-[60] rounded-full bg-ink px-4 py-2 text-bg focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t(ui.skipToContent, lang)}</a>
+    <a href="#main" class="sr-only z-[60] whitespace-nowrap rounded-full bg-ink font-sans text-sm font-medium text-bg shadow-lg focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:px-5 focus:py-3">{t(ui.skipToContent, lang)}</a>
     <Header lang={lang} showNav={showNav} />
     <main id="main" class="mx-auto max-w-6xl px-5 sm:px-8">
       <slot />

@@ -6,7 +6,7 @@ interface Props { lang: Lang; id: string; title: string; index?: number }
 const { lang, id, title, index } = Astro.props;
 const items = await getEducation();
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
   <SectionHeading id={id} title={title} index={index} />
   <ul class="grid gap-6 lg:grid-cols-3">
     {items.map((e, i) => (

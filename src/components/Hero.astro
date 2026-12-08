@@ -1,5 +1,6 @@
 ---
 import LinkButton from './LinkButton.astro';
+import Diagram from './Diagram.astro';
 import { getSite, getUi } from '../lib/content';
 import { t, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; id: string; title?: string; index?: number }
@@ -8,28 +9,26 @@ const site = await getSite();
 const ui = await getUi();
 const [first, ...rest] = site.name.split(' ');
 const last = rest.join(' ');
-const str = (v: string) => `"${v}"`;
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="relative flex min-h-[92svh] flex-col justify-center pb-16 pt-32">
-  <div class="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[46rem] overflow-hidden" aria-hidden="true">
-    <div class="aurora aurora-1 left-[8%] top-24 h-80 w-80 sm:h-[28rem] sm:w-[28rem]"></div>
-    <div class="aurora aurora-2 right-[6%] top-56 h-72 w-72 sm:h-96 sm:w-96"></div>
+<section id={id} aria-labelledby={`${id}-title`} class="relative flex min-h-[88svh] flex-col justify-center pb-10 pt-32">
+  <div class="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[48rem] w-screen -translate-x-1/2 overflow-hidden" aria-hidden="true">
+    <div class="aurora aurora-1 left-[6%] top-24 h-80 w-80 sm:h-[30rem] sm:w-[30rem]"></div>
+    <div class="aurora aurora-2 right-[4%] top-60 h-72 w-72 sm:h-[26rem] sm:w-[26rem]"></div>
   </div>
 
-  <div class="grid items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
+  <div class="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
     <div>
       <p class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/60 px-3.5 py-1.5 font-mono text-xs text-muted backdrop-blur" data-reveal>
         <span class="relative flex h-2 w-2" aria-hidden="true"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent2 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-accent2"></span></span>
         {t(site.title, lang)} · {t(site.location, lang)}
       </p>
-      <h1 id={`${id}-title`} class="font-display text-[clamp(3.4rem,11vw,8.5rem)] font-bold leading-[0.88] tracking-[-0.045em] text-ink" data-reveal style="--d:80ms">
+      <h1 id={`${id}-title`} class="font-display text-[clamp(3.4rem,10vw,8rem)] font-bold leading-[0.88] tracking-[-0.045em] text-ink" data-reveal style="--d:80ms">
         {first}<br /><span class="text-gradient">{last}</span>
       </h1>
       <p class="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl" data-reveal style="--d:160ms">{t(site.aboutLead ?? site.tagline, lang)}</p>
       <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal style="--d:240ms">
         <LinkButton href="#projects" lang={lang} variant="primary">{t(ui.buttons.viewProjects, lang)} <span aria-hidden="true">→</span></LinkButton>
         <LinkButton href="#contact" lang={lang}>{t(ui.buttons.contact, lang)}</LinkButton>
-        {site.cv.showInHero && <LinkButton href={site.cv.file} lang={lang} icon="download" download>{t(site.cv.label, lang)}</LinkButton>}
         <ul class="flex items-center gap-0.5 sm:ml-2">
           {site.links.map((l) => (
             <li><LinkButton href={l.url} lang={lang} icon={l.icon ?? 'external'} variant="icon" label={t(l.label, lang)} /></li>
@@ -38,23 +37,14 @@ const str = (v: string) => `"${v}"`;
       </div>
     </div>
 
-    <figure class="border-gradient relative overflow-hidden rounded-2xl shadow-[0_30px_80px_-30px_rgba(0,0,0,0.45)]" data-reveal style="--d:320ms" aria-label={t(site.tagline, lang)}>
-      <div class="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden="true">
-        <span class="h-3 w-3 rounded-full bg-[#ff5f57]"></span><span class="h-3 w-3 rounded-full bg-[#febc2e]"></span><span class="h-3 w-3 rounded-full bg-[#28c840]"></span>
-        <span class="ml-3 font-mono text-xs text-muted">engineer.ts</span>
-      </div>
-      <pre class="overflow-x-auto p-5 font-mono text-[0.8rem] leading-7 sm:p-6 sm:text-[0.86rem]"><code><span class="text-[#c678dd]">export const</span> <span class="text-ink">engineer</span> <span class="text-muted">=</span> {'{'}
-  <span class="text-accent-text">name</span><span class="text-muted">:</span> <span class="text-[#16a34a] dark:text-[#98c379]">{str(site.name)}</span>,
-  <span class="text-accent-text">role</span><span class="text-muted">:</span> <span class="text-[#16a34a] dark:text-[#98c379]">{str(t(site.title, lang))}</span>,
-  <span class="text-accent-text">based</span><span class="text-muted">:</span> <span class="text-[#16a34a] dark:text-[#98c379]">{str(t(site.location, lang))}</span>,
-  <span class="text-accent-text">stack</span><span class="text-muted">:</span> [{site.heroStack.map((s, i) => <><br />    <span class="text-[#16a34a] dark:text-[#98c379]">{str(s)}</span>{i < site.heroStack.length - 1 ? ',' : ''}</>)}
-  ],
-{'}'};<span class="ml-0.5 inline-block h-4 w-2 translate-y-0.5 animate-pulse bg-accent2" aria-hidden="true"></span></code></pre>
-    </figure>
+    {site.heroDiagram && (
+      <figure class="border-gradient overflow-hidden rounded-3xl" data-reveal style="--d:320ms">
+        <figcaption class="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5 font-mono text-xs text-muted">
+          <span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-accent2" aria-hidden="true"></span>{t(site.heroDiagram.title, lang)}</span>
+          <span aria-hidden="true">{site.tagline && t(site.tagline, lang).split('·')[0].trim()}</span>
+        </figcaption>
+        <Diagram diagram={site.heroDiagram} lang={lang} uid={`hero-${lang}`} height={380} />
+      </figure>
+    )}
   </div>
-
-  <a href="#about" class="mt-16 hidden items-center gap-3 self-start font-mono text-xs uppercase tracking-[0.2em] text-muted hover:text-ink sm:flex" data-reveal style="--d:400ms">
-    <span class="relative h-9 w-5 rounded-full border border-line" aria-hidden="true"><span class="absolute left-1/2 top-1.5 h-2 w-1 -translate-x-1/2 animate-bounce rounded-full bg-ink"></span></span>
-    {t(ui.scroll, lang)}
-  </a>
 </section>

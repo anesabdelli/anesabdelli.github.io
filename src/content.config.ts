@@ -10,6 +10,18 @@ const LList = z.union([
   z.array(z.string()),
   z.object({ fr: z.array(z.string()), en: z.array(z.string()).optional() }),
 ]);
+/** Diagram: boxes placed in % of the drawing, joined by arrows. */
+const Diagram = z.object({
+  title: L.optional(),
+  nodes: z.array(z.object({ id: z.string(), label: L, sub: L.optional(), x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).min(1),
+  edges: z.array(z.object({ from: z.string(), to: z.string(), label: L.optional() })).default([]),
+}).superRefine((d, ctx) => {
+  const ids = new Set(d.nodes.map((n) => n.id));
+  d.edges.forEach((e, i) => {
+    for (const end of [e.from, e.to]) if (!ids.has(end)) ctx.addIssue({ code: 'custom', path: ['edges', i], message: `unknown node id "${end}"` });
+  });
+});
+
 const Link = z.object({
   label: L,
   url: z.string().refine((u) => /^(https?:\/\/|mailto:|\/)/.test(u), 'must start with https://, mailto: or /'),
@@ -34,7 +46,9 @@ const site = defineCollection({
     location: L,
     availability: L.optional(),
     heroStack: z.array(z.string()).default([]),
+    heroDiagram: Diagram.optional(),
     aboutLead: L.optional(),
+    aboutStatement: L.optional(),
     about: L,
     email: z.email(),
     photo: z.string().optional(),
@@ -51,7 +65,7 @@ const site = defineCollection({
       accent: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be a hex colour like "#7C5CFF"'),
       accent2: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be a hex colour like "#22D3EE"').default('#22D3EE'),
     }),
-    sections: z.array(z.object({ id: z.string(), enabled: z.boolean(), title: L.optional() })),
+    sections: z.array(z.object({ id: z.string(), enabled: z.boolean(), nav: z.boolean().default(true), title: L.optional() })),
   }),
 });
 
@@ -79,9 +93,9 @@ const projects = defineCollection({
     name: z.string(),
     subtitle: L,
     description: L,
-    flow: z.array(L).default([]),
+    diagram: Diagram.optional(),
     highlights: LList,
-    stack: z.array(z.string()),
+    stack: z.array(L),
     links: z.array(Link).default([]),
     image: z.string().optional(),
     imageAlt: L.optional(),

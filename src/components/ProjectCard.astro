@@ -1,45 +1,47 @@
 ---
 import Tag from './Tag.astro';
 import LinkButton from './LinkButton.astro';
-import ProjectFlow from './ProjectFlow.astro';
-
+import Diagram from './Diagram.astro';
 import { t, tl, type Lang, type Localized, type LocalizedList } from '../lib/i18n';
 type ProjectLink = { label: Localized; url: string; icon?: 'github' | 'linkedin' | 'mail' | 'external' | 'demo' | 'download' };
+type D = { title?: Localized; nodes: { id: string; label: Localized; sub?: Localized; x: number; y: number }[]; edges: { from: string; to: string; label?: Localized }[] };
 interface Props {
   lang: Lang;
-  n: number;
+  uid: string;
   compact?: boolean;
-  wide?: boolean;
+  flip?: boolean;
   project: {
-    name: string; subtitle: Localized; description: Localized; highlights: LocalizedList; stack: string[]; flow: Localized[];
+    name: string; subtitle: Localized; description: Localized; highlights: LocalizedList; stack: Localized[]; diagram?: D;
     links: ProjectLink[]; image?: string; imageAlt?: Localized; badge?: Localized; note?: Localized;
   };
 }
-const { lang, project: p, compact = false, wide = false, n } = Astro.props;
+const { lang, project: p, compact = false, flip = false, uid } = Astro.props;
 const highlights = tl(p.highlights, lang);
-const uid = `${lang}-${n}`;
+const visual = !compact && (p.image || p.diagram);
 ---
-<article class:list={['spotlight border-gradient flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1', wide && 'lg:col-span-2 lg:grid lg:grid-cols-[1.05fr_1fr]']} data-reveal>
-  {!compact && (p.image ? (
-    <img src={p.image} alt={t(p.imageAlt, lang)} loading="lazy" decoding="async" class="aspect-[16/10] w-full border-b border-line object-cover object-top" />
-  ) : p.flow.length > 0 && (
-    <div class:list={['border-b border-line bg-raised/40', wide && 'lg:order-2 lg:flex lg:items-center lg:border-b-0 lg:border-l lg:p-6']}>
-      <ProjectFlow nodes={p.flow} lang={lang} uid={uid} vertical={wide} />
+<article class:list={['spotlight border-gradient overflow-hidden rounded-3xl', visual && 'lg:grid lg:grid-cols-2']} data-reveal>
+  {visual && (
+    <div class:list={['flex items-center border-b border-line bg-raised/40 lg:border-b-0', flip ? 'lg:order-1 lg:border-r' : 'lg:order-2 lg:border-l']}>
+      {p.image ? (
+        <img src={p.image} alt={t(p.imageAlt, lang)} loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
+      ) : p.diagram && (
+        <div class="w-full sm:p-4"><Diagram diagram={p.diagram} lang={lang} uid={uid} height={400} /></div>
+      )}
     </div>
-  ))}
-  <div class:list={['flex flex-1 flex-col', compact ? 'p-6' : 'p-7 sm:p-9']}>
-    <div class="flex items-center justify-between gap-3 font-mono text-xs text-muted">
-      <span>{String(n).padStart(2, '0')} / {t(p.subtitle, lang)}</span>
-      {p.badge && <span class="rounded-full bg-gradient-to-r from-accent to-accent2 px-2.5 py-1 font-semibold text-[#07080d]">{t(p.badge, lang)}</span>}
+  )}
+  <div class:list={['flex flex-col', compact ? 'h-full p-6 sm:p-7' : 'p-7 sm:p-10', flip ? 'lg:order-2' : 'lg:order-1']}>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="font-mono text-xs text-muted">{t(p.subtitle, lang)}</p>
+      {p.badge && <span class="shrink-0 whitespace-nowrap rounded-full bg-gradient-to-r from-accent to-accent2 px-2.5 py-1 font-mono text-xs font-semibold text-[#07080d]">{t(p.badge, lang)}</span>}
     </div>
-    <h3 class:list={['mt-4 font-display font-semibold tracking-tight text-ink', compact ? 'text-2xl' : 'text-3xl sm:text-4xl']}>{p.name}</h3>
+    <h3 class:list={['mt-3 font-display font-semibold tracking-tight text-ink', compact ? 'text-2xl' : 'text-3xl sm:text-[2.6rem] sm:leading-tight']}>{p.name}</h3>
     <p class="mt-4 leading-relaxed text-muted">{t(p.description, lang)}</p>
     {highlights.length > 0 && (
       <ul class="mt-6 space-y-3 text-[0.95rem] leading-relaxed text-ink/90">
         {highlights.map((h) => <li class="relative pl-6"><span class="absolute left-0 top-[0.7em] h-px w-3 bg-accent-text" aria-hidden="true"></span>{h}</li>)}
       </ul>
     )}
-    {p.stack.length > 0 && <ul class="mt-7 flex flex-wrap gap-2">{p.stack.map((s) => <Tag>{s}</Tag>)}</ul>}
+    {p.stack.length > 0 && <ul class="mt-7 flex flex-wrap gap-2">{p.stack.map((s) => <Tag>{t(s, lang)}</Tag>)}</ul>}
     {(p.links.length > 0 || p.note) && (
       <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-8">
         {p.links.map((l) => <LinkButton href={l.url} lang={lang} variant="ghost">{t(l.label, lang)}</LinkButton>)}

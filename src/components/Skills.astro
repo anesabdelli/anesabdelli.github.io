@@ -6,12 +6,12 @@ interface Props { lang: Lang; id: string; title: string; index?: number }
 const { lang, id, title, index } = Astro.props;
 const groups = await getSkills();
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
   <SectionHeading id={id} title={title} index={index} />
   <dl class="divide-y divide-line border-y border-line">
     {groups.map((g, i) => (
       <div class="grid gap-4 py-7 sm:grid-cols-[16rem_1fr] sm:items-baseline" data-reveal style={`--d:${i * 60}ms`}>
-        <dt class="flex items-baseline gap-3 font-display text-lg font-medium text-ink"><span class="font-mono text-xs text-accent-text">{String(i + 1).padStart(2, '0')}</span>{t(g.label, lang)}</dt>
+        <dt class="font-display text-lg font-medium text-ink">{t(g.label, lang)}</dt>
         <dd>
           <ul class="flex flex-wrap gap-x-2 gap-y-3">
             {g.items.map((s) => (

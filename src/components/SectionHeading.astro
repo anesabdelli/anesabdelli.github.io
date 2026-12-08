@@ -3,8 +3,11 @@ interface Props { id: string; title: string; index?: number }
 const { id, title, index } = Astro.props;
 const num = index !== undefined ? String(index).padStart(2, '0') : undefined;
 ---
-<div class="mb-12 flex items-end gap-5 sm:mb-16" data-reveal>
-  {num && <span class="font-mono text-sm text-accent-text" aria-hidden="true">{num}</span>}
+<div class="mb-10 sm:mb-14" data-reveal>
+  {num && (
+    <p class="mb-4 flex items-center gap-3 font-mono text-xs text-accent-text" aria-hidden="true">
+      <span>{num}</span><span class="h-px w-10 bg-gradient-to-r from-accent to-accent2"></span>
+    </p>
+  )}
   <h2 id={`${id}-title`} class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">{title}</h2>
-  <span class="mb-3 hidden h-px flex-1 bg-gradient-to-r from-line to-transparent sm:block" aria-hidden="true"></span>
 </div>

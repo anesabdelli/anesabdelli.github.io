@@ -22,7 +22,7 @@ export const getEducation = async () => (await getCollection('education')).filte
 export const getLanguages = async () => (await getCollection('languages')).sort(byOrder).map((e) => e.data);
 export const getVolunteering = async () => (await getCollection('volunteering')).filter(visibleOnly).sort(byOrder).map((e) => e.data);
 
-export const BUILT_IN = ['hero', 'about', 'experience', 'projects', 'skills', 'education', 'languages', 'volunteering', 'contact'] as const;
+export const BUILT_IN = ['hero', 'about', 'experience', 'projects', 'skills', 'journey', 'education', 'languages', 'volunteering', 'contact'] as const;
 export type BuiltIn = (typeof BUILT_IN)[number];
 
 /** Custom Markdown sections from src/content/sections, keyed by id (file name). */

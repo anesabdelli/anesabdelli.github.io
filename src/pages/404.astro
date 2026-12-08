@@ -6,13 +6,13 @@ const site = await getSite();
 const ui = await getUi();
 ---
 <BaseLayout lang="fr" title={`404 · ${site.name}`} noindex showNav={false}>
-  <section class="py-28 text-center">
-    <h1 class="text-6xl font-bold text-accent">404</h1>
+  <section class="flex min-h-[70vh] flex-col items-center justify-center py-28 text-center">
+    <h1 class="font-display text-[clamp(6rem,20vw,12rem)] font-bold leading-none tracking-tight"><span class="text-gradient">404</span></h1>
     <p class="mt-4 text-lg text-ink">{t(ui.notFound, 'fr')}</p>
     <p lang="en" class="mt-1 text-muted">{t(ui.notFound, 'en')}</p>
     <p class="mt-8 flex justify-center gap-6">
-      <a href="/" class="text-accent underline underline-offset-4">{t(ui.backHome, 'fr')}</a>
-      <a href="/en/" lang="en" class="text-accent underline underline-offset-4">{t(ui.backHome, 'en')}</a>
+      <a href="/" class="text-accent-text underline underline-offset-4">{t(ui.backHome, 'fr')}</a>
+      <a href="/en/" lang="en" class="text-accent-text underline underline-offset-4">{t(ui.backHome, 'en')}</a>
     </p>
   </section>
 </BaseLayout>

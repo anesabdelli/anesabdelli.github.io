@@ -1,12 +1,20 @@
 ---
+// About: statement + paragraph, then a compact strip with education, languages, volunteering and the toolbox.
 import SectionHeading from './SectionHeading.astro';
-import { getSite } from '../lib/content';
+import { getSite, getUi, getEducation, getLanguages, getVolunteering, getSkills } from '../lib/content';
 import { t, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; id: string; title: string; index?: number }
 const { lang, id, title, index } = Astro.props;
 const site = await getSite();
+const ui = await getUi();
+const education = await getEducation();
+const languages = await getLanguages();
+const volunteering = await getVolunteering();
+const skills = await getSkills();
+const label = (k: string) => t(ui.sectionTitles[k], lang);
+const h3 = 'mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted';
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
+<section id={id} aria-labelledby={`${id}-title`} class="py-16 sm:py-20">
   <SectionHeading id={id} title={title} index={index} />
   <div class="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
     {site.aboutStatement && (
@@ -16,4 +24,61 @@ const site = await getSite();
     )}
     <p class="max-w-[65ch] text-lg leading-[1.8] text-muted lg:pt-2" data-reveal style="--d:120ms">{t(site.about, lang)}</p>
   </div>
+
+  <div class="mt-16 grid gap-10 border-t border-line pt-10 md:grid-cols-3" data-reveal>
+    {education.length > 0 && (
+      <div>
+        <h3 class={h3}>{label('education')}</h3>
+        <ul class="space-y-4">
+          {education.map((e) => (
+            <li>
+              <p class="text-[0.95rem] font-medium leading-snug text-ink">{e.school}</p>
+              <p class="mt-0.5 text-sm text-muted">{t(e.degree, lang)} · <span class="font-mono text-xs">{e.start}–{e.end}</span></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    {languages.length > 0 && (
+      <div>
+        <h3 class={h3}>{label('languages')}</h3>
+        <dl class="space-y-2.5">
+          {languages.map((l) => (
+            <div class="flex items-baseline justify-between gap-4 border-b border-line pb-2.5">
+              <dt class="text-[0.95rem] font-medium text-ink">{t(l.name, lang)}</dt>
+              <dd class="font-mono text-xs text-muted">{t(l.level, lang)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
+    {volunteering.length > 0 && (
+      <div>
+        <h3 class={h3}>{label('volunteering')}</h3>
+        <ul class="space-y-4">
+          {volunteering.map((v) => (
+            <li>
+              <p class="text-[0.95rem] font-medium text-ink">{v.organisation}</p>
+              <p class="mt-0.5 text-sm text-muted">{[t(v.location, lang), v.since && `${t(ui.since, lang)} ${v.since}`].filter(Boolean).join(' · ')}</p>
+              <p class="mt-1.5 text-sm text-muted">{t(v.description, lang)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+
+  {skills.length > 0 && (
+    <div class="mt-12 border-t border-line pt-10" data-reveal>
+      <h3 class={h3}>{label('skills')}</h3>
+      <dl class="grid gap-x-10 gap-y-5 md:grid-cols-2">
+        {skills.map((g) => (
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
+            <dt class="shrink-0 text-sm text-muted sm:w-36">{t(g.label, lang)}</dt>
+            <dd class="font-mono text-[0.82rem] leading-relaxed text-ink">{g.items.map((s) => t(s, lang)).join(' · ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )}
 </section>

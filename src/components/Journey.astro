@@ -11,7 +11,7 @@ const languages = await getLanguages();
 const volunteering = await getVolunteering();
 const label = (k: string) => t(ui.sectionTitles[k], lang);
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
+<section id={id} aria-labelledby={`${id}-title`} class="py-16 sm:py-20">
   <SectionHeading id={id} title={t(ui.sectionTitles.journey, lang)} index={index} />
   <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
     {education.length > 0 && (

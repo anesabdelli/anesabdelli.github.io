@@ -25,15 +25,16 @@ const other = otherLang(lang);
           ))}
         </ul>
       )}
-      <span class="mx-1 hidden h-5 w-px bg-line md:block" aria-hidden="true"></span>
+      {sections.length > 0 && <span class="mx-1 hidden h-5 w-px bg-line md:block" aria-hidden="true"></span>}
       <a href={homePath(other)} data-lang-switch hreflang={other} lang={other} class="rounded-full px-3 py-2 font-mono text-xs font-medium text-muted hover:bg-raised hover:text-ink" aria-label={`${other.toUpperCase()} · ${t(ui.switchLanguage, lang)}`}>{other.toUpperCase()}</a>
-      <button type="button" id="theme-toggle" class="rounded-full p-2.5 text-muted hover:bg-raised hover:text-ink" aria-label={t(ui.toggleTheme, lang)}>
+      <button type="button" id="theme-toggle" aria-pressed="true" class="rounded-full p-2.5 text-muted hover:bg-raised hover:text-ink" aria-label={t(ui.toggleTheme, lang)}>
         <span class="dark:hidden"><Icon name="moon" class="h-4 w-4" /></span>
         <span class="hidden dark:inline"><Icon name="sun" class="h-4 w-4" /></span>
       </button>
       {sections.length > 0 && (
-        <button type="button" id="menu-toggle" class="rounded-full p-2.5 text-muted hover:bg-raised hover:text-ink md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label={t(ui.nav.menu, lang)}>
-          <Icon name="menu" class="h-4 w-4" />
+        <button type="button" id="menu-toggle" class="rounded-full p-2.5 text-muted hover:bg-raised hover:text-ink md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label={t(ui.nav.menu, lang)} data-label-open={t(ui.nav.menu, lang)} data-label-close={t(ui.nav.close, lang)}>
+          <span data-icon-open><Icon name="menu" class="h-4 w-4" /></span>
+          <span data-icon-close class="hidden"><Icon name="close" class="h-4 w-4" /></span>
         </button>
       )}
     </nav>
@@ -49,19 +50,36 @@ const other = otherLang(lang);
   )}
 </header>
 <script>
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  const themeBtn = document.getElementById('theme-toggle');
+  const syncTheme = () => {
+    const dark = document.documentElement.classList.contains('dark');
+    themeBtn?.setAttribute('aria-pressed', String(dark));
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#07080d' : '#fafafa');
+  };
+  syncTheme();
+  themeBtn?.addEventListener('click', () => {
     const dark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('theme', dark ? 'dark' : 'light');
+    syncTheme();
   });
   const menuBtn = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
+  const isOpen = () => !(menu?.classList.contains('hidden') ?? true);
   const setMenu = (open: boolean) => {
     menu?.classList.toggle('hidden', !open);
     menuBtn?.setAttribute('aria-expanded', String(open));
+    menuBtn?.setAttribute('aria-label', (open ? menuBtn.dataset.labelClose : menuBtn.dataset.labelOpen) ?? '');
+    menuBtn?.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+    menuBtn?.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
   };
-  menuBtn?.addEventListener('click', () => setMenu(menu?.classList.contains('hidden') ?? false));
+  menuBtn?.addEventListener('click', () => setMenu(!isOpen()));
   menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) { setMenu(false); menuBtn?.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !menu?.contains(e.target as Node) && !menuBtn?.contains(e.target as Node)) setMenu(false);
+  });
   document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) => {
     a.addEventListener('click', () => { if (location.hash) a.href = a.pathname + location.hash; });
   });

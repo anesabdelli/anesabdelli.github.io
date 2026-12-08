@@ -31,9 +31,6 @@
   role:
     fr: Développeur full-stack, stage
     en: Full-Stack Developer, internship
-  type:
-    fr: Stage
-    en: Internship
   start: "2025-04"
   end: "2025-06"
   location:
@@ -51,9 +48,6 @@
   role:
     fr: Administrateur de bases de données / Analyste de données, stage
     en: Database Administrator / Data Analyst, internship
-  type:
-    fr: Stage
-    en: Internship
   start: "2023-10"
   end: "2023-11"
   # no location on purpose

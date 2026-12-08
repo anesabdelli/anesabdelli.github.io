@@ -21,7 +21,7 @@ const visual = !compact && (p.image || p.diagram);
 ---
 <article class:list={['spotlight border-gradient overflow-hidden rounded-3xl', visual && 'lg:grid lg:grid-cols-2']} data-reveal>
   {visual && (
-    <div class:list={['flex items-center border-b border-line bg-raised/40 lg:border-b-0', flip ? 'lg:order-1 lg:border-r' : 'lg:order-2 lg:border-l']}>
+    <div class:list={['bg-dots flex items-center border-b border-line bg-raised/40 lg:border-b-0', flip ? 'lg:order-1 lg:border-r' : 'lg:order-2 lg:border-l']}>
       {p.image ? (
         <img src={p.image} alt={t(p.imageAlt, lang)} loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
       ) : p.diagram && (

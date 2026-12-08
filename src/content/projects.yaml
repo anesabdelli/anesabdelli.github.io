@@ -21,11 +21,9 @@
     en: An insurance platform (quotes, contracts, claims, solidarity fund) built by an Agile Scrum team on a multi-module hexagonal architecture, deployed on Azure.
   highlights:
     fr:
-      - Architecture hexagonale multi-module, équipe Agile Scrum (sprints, daily meetings, Jira).
       - Parcours sinistres de bout en bout, de l'API Spring Boot aux écrans Angular, avec remboursement Stripe et contrôle d'accès Spring Security.
       - Tests JUnit 5 et Mockito, couverture JaCoCo ; CI/CD GitLab (SonarCloud), Docker, déploiement continu sur Azure, documents sur Azure Blob Storage.
     en:
-      - Multi-module hexagonal architecture, Agile Scrum team (sprints, dailies, Jira).
       - End-to-end claims journey, from the Spring Boot API to the Angular screens, with Stripe reimbursement and Spring Security access control.
       - JUnit 5 and Mockito tests with JaCoCo coverage; GitLab CI/CD (SonarCloud), Docker, continuous deployment to Azure, documents on Azure Blob Storage.
   stack: [Java, Spring Boot, Spring Security, Angular, PostgreSQL, Docker, GitLab CI/CD, SonarCloud, Azure, Stripe]
@@ -67,7 +65,7 @@
     fr:
       - Traitement asynchrone des réservations via RabbitMQ avec consommateur idempotent ; authentification OAuth2 (Keycloak).
       - Réservation de stock atomique par scripts Lua sur Redis, validée par des tests de concurrence multi-thread.
-      - Paiement Stripe avec webhooks signés et idempotents, idempotency keys et expiration planifiée des réservations (scheduler).
+      - Paiement Stripe avec webhooks signés et idempotents, clés d'idempotence et expiration planifiée des réservations (scheduler).
     en:
       - Asynchronous booking processing through RabbitMQ with an idempotent consumer; OAuth2 authentication (Keycloak).
       - Atomic stock reservation with Lua scripts on Redis, validated by multi-threaded concurrency tests.
@@ -83,14 +81,14 @@
 - id: hackathon-project0
   diagram:
     nodes:
-      - { id: q, label: Question, x: 0, y: 50 }
-      - { id: guard, label: { fr: Prompt système, en: System prompt }, sub: { fr: domaine anime, en: anime domain }, x: 50, y: 50 }
-      - { id: llm, label: Ollama, sub: { fr: LLM local, en: local LLM }, x: 100, y: 0 }
-      - { id: no, label: { fr: Refus, en: Refusal }, sub: { fr: hors périmètre, en: out of scope }, x: 100, y: 100 }
+      - { id: q, label: Question, x: 0, y: 0 }
+      - { id: llm, label: Ollama, sub: { fr: LLM local, en: local LLM }, x: 0, y: 100 }
+      - { id: ok, label: { fr: Réponse, en: Answer }, sub: anime, x: 100, y: 0 }
+      - { id: no, label: { fr: Refus, en: Refusal }, x: 100, y: 100 }
     edges:
-      - { from: q, to: guard }
-      - { from: guard, to: llm, label: { fr: dans le domaine, en: in scope } }
-      - { from: guard, to: no }
+      - { from: q, to: llm, label: { fr: prompt système, en: system prompt } }
+      - { from: llm, to: ok, label: { fr: dans le domaine, en: in scope } }
+      - { from: llm, to: no, label: { fr: hors périmètre, en: out of scope } }
   name: Hackathon Project0
   badge:
     fr: 1re place

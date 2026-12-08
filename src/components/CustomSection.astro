@@ -9,7 +9,7 @@ const { lang, id, title, section, index } = Astro.props;
 const entry = lang === 'en' && section.en ? section.en : section.fr;
 const { Content } = await render(entry);
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
+<section id={id} aria-labelledby={`${id}-title`} class="py-16 sm:py-20">
   <SectionHeading id={id} title={title} index={index} />
   <div class="prose-custom max-w-3xl text-ink"><Content /></div>
 </section>

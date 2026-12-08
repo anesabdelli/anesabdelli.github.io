@@ -10,7 +10,7 @@ const projects = await getProjects();
 const featured = projects.filter((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-24">
+<section id={id} aria-labelledby={`${id}-title`} class="py-16 sm:py-20">
   <SectionHeading id={id} title={title} index={index} />
   <div class="space-y-6">
     {featured.map((p, i) => <ProjectCard lang={lang} project={p} uid={`${lang}-${i}`} flip={i % 2 === 1} />)}

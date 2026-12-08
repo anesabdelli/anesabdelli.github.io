@@ -1,98 +1,115 @@
 ---
 // System diagram from YAML: boxes (nodes) placed in % of the drawing, joined by labelled arrows (edges).
-// Wide screens get an animated SVG; phones get a readable step-by-step list instead.
+// Wide screens get an animated SVG; phones get a compact list grouped by source box instead.
 import { t, type Lang, type Localized } from '../lib/i18n';
 type Node = { id: string; label: Localized; sub?: Localized; x: number; y: number };
 type Edge = { from: string; to: string; label?: Localized };
-interface Props { diagram: { nodes: Node[]; edges: Edge[] }; lang: Lang; uid: string; height?: number }
-const { diagram, lang, uid, height = 340 } = Astro.props;
+interface Props { diagram: { nodes: Node[]; edges: Edge[] }; lang: Lang; uid: string; width?: number; height?: number }
+const { diagram, lang, uid, width = 560, height = 340 } = Astro.props;
 
-const W = 560, H = height;
-const nodes = diagram.nodes.map((n) => {
+const W = width, H = height;
+const raw = diagram.nodes.map((n) => {
   const label = t(n.label, lang);
   const sub = n.sub ? t(n.sub, lang) : '';
-  const w = Math.min(180, Math.max(96, Math.max(label.length * 8.6, sub.length * 7.4) + 30));
-  const h = sub ? 56 : 42;
-  return { ...n, label, sub, w, h };
+  const w = Math.min(190, Math.max(96, Math.max(label.length * 8.6, sub.length * 7.3) + 30));
+  return { ...n, label, sub, w, h: sub ? 56 : 42 };
 });
-// Keep every box inside the drawing: x/y = 0 puts the box against the edge, 100 against the other.
-const padX = Math.max(...nodes.map((n) => n.w)) / 2 + 12;
-const padY = Math.max(...nodes.map((n) => n.h)) / 2 + 14;
-const pos = (n: (typeof nodes)[number]) => ({ cx: padX + (n.x / 100) * (W - 2 * padX), cy: padY + (n.y / 100) * (H - 2 * padY) });
-const byId = new Map(nodes.map((n) => [n.id, { ...n, ...pos(n) }]));
-const placed = [...byId.values()];
+// Boxes in the same column share the widest width, so their edges line up.
+const colW = new Map<number, number>();
+raw.forEach((n) => colW.set(n.x, Math.max(colW.get(n.x) ?? 0, n.w)));
+const nodes = raw.map((n) => ({ ...n, w: colW.get(n.x)! }));
+const padX = Math.max(...nodes.map((n) => n.w)) / 2 + 26;
+const padY = Math.max(...nodes.map((n) => n.h)) / 2 + 22;
+const byId = new Map(nodes.map((n) => [n.id, { ...n, cx: padX + (n.x / 100) * (W - 2 * padX), cy: padY + (n.y / 100) * (H - 2 * padY) }]));
 
-const edges = diagram.edges.map((e, i) => {
+// Work out which side each edge leaves/enters, then spread edges sharing a side.
+const raws = diagram.edges.map((e, i) => {
   const a = byId.get(e.from)!, b = byId.get(e.to)!;
   const dx = b.cx - a.cx, dy = b.cy - a.cy;
   const horizontal = Math.abs(dx) > Math.abs(dy) * 1.2;
-  let p0, p3, p1, p2;
-  if (horizontal) {
-    const s = Math.sign(dx) || 1;
-    p0 = { x: a.cx + s * a.w / 2, y: a.cy }; p3 = { x: b.cx - s * (b.w / 2 + 4), y: b.cy };
-    const m = (p3.x - p0.x) / 2; p1 = { x: p0.x + m, y: p0.y }; p2 = { x: p3.x - m, y: p3.y };
-  } else {
-    const s = Math.sign(dy) || 1;
-    p0 = { x: a.cx, y: a.cy + s * a.h / 2 }; p3 = { x: b.cx, y: b.cy - s * (b.h / 2 + 4) };
-    const m = (p3.y - p0.y) / 2; p1 = { x: p0.x, y: p0.y + m }; p2 = { x: p3.x, y: p3.y - m };
-  }
+  const sa = horizontal ? (dx >= 0 ? 'r' : 'l') : (dy >= 0 ? 'b' : 't');
+  const sb = horizontal ? (dx >= 0 ? 'l' : 'r') : (dy >= 0 ? 't' : 'b');
+  return { e, i, a, b, horizontal, sa, sb };
+});
+const port = (n: { cx: number; cy: number; w: number; h: number }, side: string, k: number, count: number, gapEnd = 0) => {
+  const spread = (k - (count - 1) / 2) * (side === 'l' || side === 'r' ? Math.min(14, n.h / (count + 1)) : Math.min(24, n.w / (count + 1)));
+  if (side === 'r') return { x: n.cx + n.w / 2 + gapEnd, y: n.cy + spread };
+  if (side === 'l') return { x: n.cx - n.w / 2 - gapEnd, y: n.cy + spread };
+  if (side === 'b') return { x: n.cx + spread, y: n.cy + n.h / 2 + gapEnd };
+  return { x: n.cx + spread, y: n.cy - n.h / 2 - gapEnd };
+};
+const groupIndex = (key: (r: (typeof raws)[number]) => string) => {
+  const groups = new Map<string, number[]>();
+  raws.forEach((r, i) => { const k = key(r); groups.set(k, [...(groups.get(k) ?? []), i]); });
+  return (i: number, k: string) => { const g = groups.get(k)!; return [g.indexOf(i), g.length] as const; };
+};
+const outIdx = groupIndex((r) => r.a.id + r.sa);
+const inIdx = groupIndex((r) => r.b.id + r.sb);
+const edges = raws.map((r, i) => {
+  const [ko, co] = outIdx(i, r.a.id + r.sa);
+  const [ki, ci] = inIdx(i, r.b.id + r.sb);
+  const p0 = port(r.a, r.sa, ko, co);
+  const p3 = port(r.b, r.sb, ki, ci, 5);
+  const p1 = r.horizontal ? { x: (p0.x + p3.x) / 2, y: p0.y } : { x: p0.x, y: (p0.y + p3.y) / 2 };
+  const p2 = r.horizontal ? { x: (p0.x + p3.x) / 2, y: p3.y } : { x: p3.x, y: (p0.y + p3.y) / 2 };
   const d = `M${p0.x},${p0.y} C${p1.x},${p1.y} ${p2.x},${p2.y} ${p3.x},${p3.y}`;
   const mid = { x: (p0.x + 3 * p1.x + 3 * p2.x + p3.x) / 8, y: (p0.y + 3 * p1.y + 3 * p2.y + p3.y) / 8 };
-  const label = e.label ? t(e.label, lang) : '';
-  return { d, mid, label, i, from: a.label, to: b.label };
+  return { d, mid, label: r.e.label ? t(r.e.label, lang) : '', i, from: r.a, to: r.b };
 });
+// Phone version: one card per source box, with its outgoing arrows.
+const sources = nodes.filter((n) => edges.some((e) => e.from.id === n.id)).map((n) => ({ n, out: edges.filter((e) => e.from.id === n.id) }));
 const mono = 'JetBrains Mono Variable, ui-monospace, monospace';
 ---
 <div class="diagram">
-  <svg viewBox={`0 0 ${W} ${H}`} class="hidden h-auto w-full sm:block" role="img" aria-label={edges.map((e) => `${e.from} → ${e.to}`).join(', ')}>
+  <svg viewBox={`0 0 ${W} ${H}`} class="hidden h-auto w-full sm:block" role="img" aria-label={edges.map((e) => `${e.from.label} → ${e.to.label}`).join(', ')}>
     <defs>
       <linearGradient id={`g-${uid}`} x1="0" x2="1" y1="0" y2="1">
-        <stop offset="0" stop-color="var(--accent)" />
-        <stop offset="1" stop-color="var(--accent2)" />
+        <stop offset="0" stop-color="var(--flow-a)" />
+        <stop offset="1" stop-color="var(--flow-b)" />
       </linearGradient>
       <marker id={`arrow-${uid}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,1 L8,5 L0,9 z" fill="var(--accent2)" />
+        <path d="M0,1 L8,5 L0,9 z" fill="var(--flow-b)" />
       </marker>
-      <pattern id={`dots-${uid}`} width="20" height="20" patternUnits="userSpaceOnUse">
-        <circle cx="1" cy="1" r="1" fill="var(--c-muted)" opacity="0.2" />
-      </pattern>
     </defs>
-    <rect width={W} height={H} fill={`url(#dots-${uid})`} />
     {edges.map((e) => (
       <g>
-        <path d={e.d} fill="none" stroke="var(--c-line)" stroke-width="5" stroke-linecap="round" />
-        <path d={e.d} fill="none" stroke={`url(#g-${uid})`} stroke-width="1.6" class="flow-line" marker-end={`url(#arrow-${uid})`} />
-        <circle r="3.2" fill="var(--accent2)" class="packet">
+        <path d={e.d} fill="none" stroke="var(--c-edge)" stroke-width="5" stroke-linecap="round" />
+        <path d={e.d} fill="none" stroke={`url(#g-${uid})`} stroke-width="1.8" class="flow-line" marker-end={`url(#arrow-${uid})`} />
+        <circle r="3.2" fill="var(--flow-b)" class="packet">
           <animateMotion dur="2.6s" repeatCount="indefinite" begin={`${(e.i * 0.45).toFixed(2)}s`} path={e.d} />
         </circle>
       </g>
     ))}
     {edges.filter((e) => e.label).map((e) => {
-      const w = e.label.length * 7.4 + 14;
+      const w = e.label.length * 7.4 + 16;
       return (
         <g>
-          <rect x={e.mid.x - w / 2} y={e.mid.y - 10} width={w} height="20" rx="10" fill="var(--c-bg)" stroke="var(--c-line)" />
+          <rect x={e.mid.x - w / 2} y={e.mid.y - 10.5} width={w} height="21" rx="10.5" fill="var(--c-bg)" stroke="var(--c-edge)" />
           <text x={e.mid.x} y={e.mid.y + 4} text-anchor="middle" font-family={mono} font-size="12" fill="var(--c-accent-text)">{e.label}</text>
         </g>
       );
     })}
-    {placed.map((n) => (
+    {[...byId.values()].map((n) => (
       <g>
-        <rect x={n.cx - n.w / 2} y={n.cy - n.h / 2} width={n.w} height={n.h} rx="12" fill="var(--c-surface)" stroke="var(--c-line)" />
-        <rect x={n.cx - n.w / 2} y={n.cy - n.h / 2} width="3" height={n.h} rx="1.5" fill={`url(#g-${uid})`} />
+        <rect x={n.cx - n.w / 2} y={n.cy - n.h / 2} width={n.w} height={n.h} rx="12" fill="var(--c-surface)" stroke="var(--c-edge)" />
+        <rect x={n.cx - n.w / 2} y={n.cy - n.h / 2 + 10} width="3" height={n.h - 20} rx="1.5" fill={`url(#g-${uid})`} />
         <text x={n.cx} y={n.sub ? n.cy - 3 : n.cy + 5} text-anchor="middle" font-family={mono} font-size="14" font-weight="600" fill="var(--c-ink)">{n.label}</text>
         {n.sub && <text x={n.cx} y={n.cy + 16} text-anchor="middle" font-family={mono} font-size="12" fill="var(--c-muted)">{n.sub}</text>}
       </g>
     ))}
   </svg>
-  <ol class="space-y-2 p-5 sm:hidden">
-    {edges.map((e) => (
-      <li class="flex flex-wrap items-center gap-2 font-mono text-[0.8rem]">
-        <span class="rounded-lg border border-line bg-surface px-2.5 py-1 text-ink">{e.from}</span>
-        <span class="text-accent-text" aria-hidden="true">→</span>
-        {e.label && <span class="text-accent-text">{e.label}</span>}
-        {e.label && <span class="text-accent-text" aria-hidden="true">→</span>}
-        <span class="rounded-lg border border-line bg-surface px-2.5 py-1 text-ink">{e.to}</span>
+  <ol class="space-y-3 p-5 sm:hidden">
+    {sources.map(({ n, out }) => (
+      <li class="rounded-xl border border-line bg-surface p-3.5 font-mono text-[0.8rem]">
+        <p class="font-semibold text-ink">{n.label}{n.sub && <span class="font-normal text-muted"> · {n.sub}</span>}</p>
+        <ul class="mt-2 space-y-1.5">
+          {out.map((e) => (
+            <li class="flex flex-wrap gap-x-2 text-muted">
+              <span class="whitespace-nowrap text-accent-text"><span aria-hidden="true">↳ </span>{e.label}</span>
+              <span class="whitespace-nowrap text-ink"><span aria-hidden="true">→ </span>{e.to.label}</span>
+            </li>
+          ))}
+        </ul>
       </li>
     ))}
   </ol>

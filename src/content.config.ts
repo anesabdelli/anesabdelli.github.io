@@ -75,7 +75,7 @@ const experience = defineCollection({
     order: z.number(),
     company: z.string(),
     role: L,
-    type: L,
+    type: L.optional(),
     start: z.string().regex(/^\d{4}-\d{2}$/, 'start must be "YYYY-MM"'),
     end: z.union([z.literal('present'), z.string().regex(/^\d{4}-\d{2}$/, 'end must be "YYYY-MM" or present')]),
     location: L.optional(),

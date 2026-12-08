@@ -12,17 +12,15 @@ heroDiagram:
   title: { fr: Du commit à la production, en: From commit to production }
   nodes:
     - { id: code, label: Code, sub: Java · TypeScript, x: 0, y: 0 }
-    - { id: tests, label: Tests, sub: JUnit · Mockito, x: 0, y: 50 }
-    - { id: ci, label: GitLab CI/CD, sub: SonarQube, x: 0, y: 100 }
-    - { id: docker, label: Docker, sub: { fr: image, en: image }, x: 100, y: 100 }
-    - { id: k8s, label: Kubernetes, sub: Vault, x: 100, y: 50 }
+    - { id: ci, label: GitLab CI/CD, sub: { fr: tests · Sonar, en: tests · Sonar }, x: 0, y: 50 }
+    - { id: docker, label: Docker, sub: { fr: image, en: image }, x: 0, y: 100 }
+    - { id: k8s, label: Kubernetes, sub: Vault, x: 100, y: 100 }
     - { id: cloud, label: Cloud, sub: IBM Cloud · Azure, x: 100, y: 0 }
   edges:
-    - { from: code, to: tests, label: push }
-    - { from: tests, to: ci }
+    - { from: code, to: ci, label: push }
     - { from: ci, to: docker, label: build }
     - { from: docker, to: k8s, label: deploy }
-    - { from: k8s, to: cloud }
+    - { from: k8s, to: cloud, label: run }
 location:
   fr: Paris, France
   en: Paris, France
@@ -56,15 +54,15 @@ theme:
   accent: "#7C5CFF"    # main colour (buttons, highlights)
   accent2: "#22D3EE"   # second colour of the gradients
 # Page sections, in order. enabled: false hides one; nav: false keeps it out of the top menu.
-# "journey" groups education, languages and volunteering in one compact block;
-# education / languages / volunteering can also be shown as separate sections instead.
+# The About section also shows education, languages, volunteering and the toolbox (skills.yaml) in a compact form.
+# skills / journey / education / languages / volunteering can also be shown as separate sections instead.
 sections:
   - { id: hero, enabled: true }
   - { id: projects, enabled: true }
   - { id: experience, enabled: true }
   - { id: about, enabled: true }
-  - { id: skills, enabled: true, nav: false }
-  - { id: journey, enabled: true, nav: false }
+  - { id: skills, enabled: false }
+  - { id: journey, enabled: false }
   - { id: education, enabled: false }
   - { id: languages, enabled: false }
   - { id: volunteering, enabled: false }
@@ -79,13 +77,13 @@ aboutStatement:
   en: Clear architecture, tests that protect, automated delivery.
 about:
   fr: >-
-    Ingénieur logiciel chez BNP Paribas depuis septembre 2025, en alternance avec un Bac+5 à l'ESIEE-IT x B-School
+    Ingénieur logiciel chez BNP Paribas depuis septembre 2025, en alternance avec un Bac+5 à l'ESIEE-IT x B‑School
     by BNP Paribas. Au quotidien, je développe des services backend en TypeScript (NestJS) et des automatisations
     en Python, livrés par CI/CD GitLab sur Docker et Kubernetes. En dehors de l'entreprise, je construis des
     applications complètes en Java avec Spring Boot et Angular, avec une attention particulière à l'architecture,
     aux tests et au déploiement.
   en: >-
     Software Engineer at BNP Paribas since September 2025, as an apprentice alongside a Master's degree (Bac+5) at
-    ESIEE-IT x B-School by BNP Paribas. Day to day I build backend services in TypeScript (NestJS) and automation in
+    ESIEE-IT x B‑School by BNP Paribas. Day to day I build backend services in TypeScript (NestJS) and automation in
     Python, shipped through GitLab CI/CD on Docker and Kubernetes. Outside work I build full applications in Java
     with Spring Boot and Angular, with a focus on architecture, testing and deployment.

@@ -1,0 +1,19 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { getLanguages } from '../lib/content';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; title: string }
+const { lang, id, title } = Astro.props;
+const items = await getLanguages();
+---
+<section id={id} aria-labelledby={`${id}-title`} class="py-16">
+  <SectionHeading id={id} title={title} />
+  <dl class="grid gap-4 sm:grid-cols-3">
+    {items.map((l) => (
+      <div class="rounded-xl border border-line bg-surface p-5">
+        <dt class="font-semibold text-ink">{t(l.name, lang)}</dt>
+        <dd class="mt-1 text-muted">{t(l.level, lang)}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

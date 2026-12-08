@@ -1,0 +1,15 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ExperienceItem from './ExperienceItem.astro';
+import { getExperience } from '../lib/content';
+import type { Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; title: string }
+const { lang, id, title } = Astro.props;
+const items = await getExperience();
+---
+<section id={id} aria-labelledby={`${id}-title`} class="py-16">
+  <SectionHeading id={id} title={title} />
+  <ol class="border-l border-line">
+    {items.map((item) => <ExperienceItem lang={lang} item={item} />)}
+  </ol>
+</section>

@@ -1,0 +1,8 @@
+- id: secours-populaire
+  organisation: Secours Populaire Français
+  location: Le Havre
+  since: "2024"
+  description:
+    fr: Distribution, organisation d'actions, animation pour enfants.
+    en: Food and goods distribution, organising local actions, children's activities.
+  visible: true

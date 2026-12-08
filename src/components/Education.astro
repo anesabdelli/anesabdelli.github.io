@@ -1,0 +1,23 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { getEducation } from '../lib/content';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; title: string }
+const { lang, id, title } = Astro.props;
+const items = await getEducation();
+---
+<section id={id} aria-labelledby={`${id}-title`} class="py-16">
+  <SectionHeading id={id} title={title} />
+  <ul class="space-y-6">
+    {items.map((e) => (
+      <li class="rounded-xl border border-line bg-surface p-5">
+        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <h3 class="font-semibold text-ink">{t(e.degree, lang)}</h3>
+          <p class="text-sm text-muted">{e.start} – {e.end}</p>
+        </div>
+        <p class="mt-1 text-accent">{[e.school, t(e.location, lang)].filter(Boolean).join(' · ')}</p>
+        {e.details && <p class="mt-2 text-sm text-muted">{t(e.details, lang)}</p>}
+      </li>
+    ))}
+  </ul>
+</section>

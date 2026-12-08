@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import { getSite, getUi, getSections } from '../lib/content';
+import { t, otherLang, homePath, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; showNav?: boolean }
+const { lang, showNav = true } = Astro.props;
+const site = await getSite();
+const ui = await getUi();
+const sections = showNav ? (await getSections()).filter((s) => s.id !== 'hero') : [];
+const titleOf = (s: (typeof sections)[number]) =>
+  s.title ? t(s.title, lang) : s.kind === 'custom' ? t(s.custom.title, lang) : t(ui.sectionTitles[s.id], lang);
+const other = otherLang(lang);
+---
+<header class="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5">
+    <a href={homePath(lang)} class="font-semibold tracking-tight text-ink hover:text-accent">{site.name}</a>
+    <nav aria-label="Navigation" class="flex items-center gap-1">
+      {sections.length > 0 && (
+        <ul id="nav-list" class="hidden md:flex md:items-center md:gap-1">
+          {sections.map((s) => (
+            <li><a href={`#${s.id}`} class="rounded-md px-2.5 py-2 text-sm text-muted hover:text-accent">{titleOf(s)}</a></li>
+          ))}
+        </ul>
+      )}
+      <a
+        href={homePath(other) + (showNav ? '' : '')}
+        data-lang-switch
+        hreflang={other}
+        lang={other}
+        class="rounded-md px-2.5 py-2 text-sm font-medium text-muted hover:text-accent"
+        aria-label={t(ui.switchLanguage, lang)}
+      >{other.toUpperCase()}</a>
+      <button type="button" id="theme-toggle" class="rounded-md p-2 text-muted hover:text-accent" aria-label={t(ui.toggleTheme, lang)}>
+        <span class="dark:hidden"><Icon name="moon" /></span>
+        <span class="hidden dark:inline"><Icon name="sun" /></span>
+      </button>
+      {sections.length > 0 && (
+        <button type="button" id="menu-toggle" class="rounded-md p-2 text-muted hover:text-accent md:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label={t(ui.nav.menu, lang)}>
+          <Icon name="menu" />
+        </button>
+      )}
+    </nav>
+  </div>
+  {sections.length > 0 && (
+    <div id="mobile-menu" class="hidden border-t border-line bg-bg md:hidden">
+      <ul class="mx-auto max-w-5xl px-5 py-2">
+        {sections.map((s) => (
+          <li><a href={`#${s.id}`} class="block rounded-md px-2 py-3 text-ink hover:text-accent">{titleOf(s)}</a></li>
+        ))}
+      </ul>
+    </div>
+  )}
+</header>
+<script>
+  const toggle = document.getElementById('theme-toggle');
+  toggle?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  });
+  const menuBtn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const setMenu = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    menuBtn?.setAttribute('aria-expanded', String(open));
+  };
+  menuBtn?.addEventListener('click', () => setMenu(menu?.classList.contains('hidden') ?? false));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  // Keep the current section when switching language.
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) => {
+    a.addEventListener('click', () => { if (location.hash) a.href = a.pathname + location.hash; });
+  });
+</script>

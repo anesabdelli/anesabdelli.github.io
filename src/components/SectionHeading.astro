@@ -1,0 +1,7 @@
+---
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<h2 id={`${id}-title`} class="mb-8 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+  <span class="mr-3 inline-block h-1 w-8 rounded-full bg-accent align-middle" aria-hidden="true"></span>{title}
+</h2>

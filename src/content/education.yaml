@@ -1,0 +1,34 @@
+- id: esiee-it
+  school: ESIEE-IT x B-School by BNP Paribas
+  degree:
+    fr: Master 2 Manager en ingénierie informatique (Bac+5), alternance
+    en: Master's in IT Engineering Management (Bac+5), apprenticeship
+  start: "2025"
+  end: "2027"
+  location: Paris
+  details:
+    fr: Management de projets numériques, system design, sécurité du code.
+    en: Digital project management, system design, secure coding.
+  visible: true
+- id: le-havre
+  school: Université Le Havre Normandie
+  degree:
+    fr: Licence Informatique (diplômé)
+    en: Bachelor's degree in Computer Science (graduated)
+  start: "2024"
+  end: "2025"
+  details:
+    fr: Algorithmique avancée, génie logiciel, SGBD, réseaux.
+    en: Advanced algorithms, software engineering, database systems, networks.
+  visible: true
+- id: batna-2
+  school: Université Mustapha Ben Boulaïd, Batna 2
+  degree:
+    fr: Licence Informatique, Systèmes d'information (diplômé)
+    en: Bachelor's degree in Computer Science, Information Systems (graduated)
+  start: "2021"
+  end: "2024"
+  details:
+    fr: Intelligence artificielle, sécurité informatique (cryptographie), compilation, systèmes d'exploitation.
+    en: Artificial intelligence, computer security (cryptography), compilers, operating systems.
+  visible: true

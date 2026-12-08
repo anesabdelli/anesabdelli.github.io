@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSite, getUi, getEducation, getLanguages } from '../lib/content';
+import { t, homePath, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; title?: string; noindex?: boolean; showNav?: boolean }
+const { lang, title, noindex = false, showNav = true } = Astro.props;
+const site = await getSite();
+const ui = await getUi();
+const base = site.seo.siteUrl.replace(/\/$/, '');
+const pageTitle = title ?? `${site.name} · ${t(site.title, lang)}`;
+const description = t(site.seo.description, lang);
+const canonical = base + homePath(lang);
+const ogImage = base + site.seo.ogImage;
+const isUrl = (u: string) => /^https?:\/\//.test(u);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: t(site.title, lang),
+  url: canonical,
+  email: `mailto:${site.email}`,
+  sameAs: site.links.map((l) => l.url).filter(isUrl),
+  alumniOf: (await getEducation()).map((e) => ({ '@type': 'EducationalOrganization', name: e.school })),
+  knowsLanguage: (await getLanguages()).map((l) => t(l.name, 'en')),
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={site.seo.keywords.join(', ')} />
+    <meta name="author" content={site.name} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={base + homePath('fr')} />
+    <link rel="alternate" hreflang="en" href={base + homePath('en')} />
+    <link rel="alternate" hreflang="x-default" href={base + homePath('fr')} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content={site.theme.accent} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <style set:html={`:root{--accent:${site.theme.accent}}`}></style>
+    <script is:inline>
+      (function () {
+        var s = localStorage.getItem('theme');
+        if (s === 'dark' || (!s && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only z-50 rounded-md bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4">{t(ui.skipToContent, lang)}</a>
+    <Header lang={lang} showNav={showNav} />
+    <main id="main" class="mx-auto max-w-5xl px-5">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

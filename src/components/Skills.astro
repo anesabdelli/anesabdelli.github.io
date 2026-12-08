@@ -1,0 +1,20 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Tag from './Tag.astro';
+import { getSkills } from '../lib/content';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; title: string }
+const { lang, id, title } = Astro.props;
+const groups = await getSkills();
+---
+<section id={id} aria-labelledby={`${id}-title`} class="py-16">
+  <SectionHeading id={id} title={title} />
+  <dl class="grid gap-6 sm:grid-cols-2">
+    {groups.map((g) => (
+      <div class="rounded-xl border border-line bg-surface p-5">
+        <dt class="mb-3 font-semibold text-ink">{t(g.label, lang)}</dt>
+        <dd><ul class="flex flex-wrap gap-2">{g.items.map((s) => <Tag>{t(s, lang)}</Tag>)}</ul></dd>
+      </div>
+    ))}
+  </dl>
+</section>

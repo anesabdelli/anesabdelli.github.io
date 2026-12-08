@@ -1,0 +1,9 @@
+- id: french
+  name: { fr: Français, en: French }
+  level: { fr: Bilingue, en: Bilingual }
+- id: english
+  name: { fr: Anglais, en: English }
+  level: "C1 (EF SET, 2026)"
+- id: german
+  name: { fr: Allemand, en: German }
+  level: A1

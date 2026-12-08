@@ -1,0 +1,33 @@
+---
+import LinkButton from './LinkButton.astro';
+import { getSite, getUi } from '../lib/content';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; title?: string }
+const { lang, id } = Astro.props;
+const site = await getSite();
+const ui = await getUi();
+---
+<section id={id} aria-labelledby={`${id}-title`} class="pb-8 pt-20 sm:pb-12 sm:pt-28">
+  <div class="flex flex-col-reverse gap-10 sm:flex-row sm:items-center sm:justify-between">
+    <div class="max-w-2xl">
+      <p class="mb-3 text-sm font-medium uppercase tracking-widest text-accent">{t(site.title, lang)}</p>
+      <h1 id={`${id}-title`} class="text-4xl font-bold tracking-tight text-ink sm:text-6xl">{site.name}</h1>
+      <p class="mt-5 text-lg text-muted sm:text-xl">{t(site.tagline, lang)}</p>
+      <p class="mt-3 text-muted">{t(site.location, lang)} · {t(site.availability, lang)}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <LinkButton href="#projects" lang={lang} variant="primary">{t(ui.buttons.viewProjects, lang)}</LinkButton>
+        {site.cv.showInHero && (
+          <LinkButton href={site.cv.file} lang={lang} icon="download" download>{t(site.cv.label, lang)}</LinkButton>
+        )}
+        <ul class="flex items-center gap-1 sm:ml-2">
+          {site.links.map((l) => (
+            <li><LinkButton href={l.url} lang={lang} icon={l.icon ?? 'external'} variant="icon" label={t(l.label, lang)} /></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    {site.photo && (
+      <img src={site.photo} alt={site.name} width="176" height="176" class="h-36 w-36 rounded-full object-cover sm:h-44 sm:w-44" />
+    )}
+  </div>
+</section>

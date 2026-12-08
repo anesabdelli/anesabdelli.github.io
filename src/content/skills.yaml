@@ -1,0 +1,23 @@
+- id: languages
+  label: { fr: Langages, en: Languages }
+  items: [Java, TypeScript, JavaScript, Python, PowerShell]
+- id: frameworks
+  label: { fr: Frameworks, en: Frameworks }
+  items: [Spring Boot, Spring Security, NestJS, Node.js, Angular]
+- id: architecture
+  label: { fr: Architecture & qualité, en: Architecture & quality }
+  items:
+    - { fr: Architecture hexagonale, en: Hexagonal architecture }
+    - DDD
+    - TDD
+    - { fr: Tests automatisés, en: Automated testing }
+    - SonarQube
+- id: databases
+  label: { fr: Bases de données, en: Databases }
+  items: [PostgreSQL, MySQL, MongoDB]
+- id: devops
+  label: { fr: DevOps & cloud, en: DevOps & cloud }
+  items: [GitLab CI/CD, GitHub, Jenkins, Docker, Kubernetes, HashiCorp Vault, Azure, IBM Cloud, Maven, Gradle]
+- id: methods
+  label: { fr: Méthodes, en: Methods }
+  items: [Agile Scrum, Jira, Confluence]

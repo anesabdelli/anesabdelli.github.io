@@ -1,0 +1,41 @@
+# Interface labels (buttons, section titles, menu). Edit freely.
+nav:
+  menu: { fr: Menu, en: Menu }
+  close: { fr: Fermer, en: Close }
+buttons:
+  viewProjects: { fr: Voir mes projets, en: View projects }
+  downloadCv: { fr: Télécharger mon CV, en: Download my CV }
+  contact: { fr: Me contacter, en: Contact me }
+  sourceCode: { fr: Code source, en: Source code }
+  liveDemo: { fr: Démo en ligne, en: Live demo }
+  copyEmail: { fr: Copier l'adresse, en: Copy address }
+  copied: { fr: Copié !, en: Copied! }
+  send: { fr: Envoyer, en: Send }
+sectionTitles:
+  about: { fr: À propos, en: About }
+  experience: { fr: Expérience, en: Experience }
+  projects: { fr: Projets, en: Projects }
+  otherProjects: { fr: Autres projets, en: Other projects }
+  skills: { fr: Compétences, en: Skills }
+  education: { fr: Formation, en: Education }
+  languages: { fr: Langues, en: Languages }
+  volunteering: { fr: Engagement associatif, en: Volunteering }
+  contact: { fr: Contact, en: Contact }
+contact:
+  intro:
+    fr: Une offre, une question ou un graduate programme ? Écrivez-moi.
+    en: A job offer, a question or a graduate programme? Get in touch.
+  formName: { fr: Nom, en: Name }
+  formEmail: { fr: Email, en: Email }
+  formMessage: { fr: Message, en: Message }
+present: { fr: aujourd'hui, en: Present }
+since: { fr: depuis, en: since }
+skipToContent: { fr: Aller au contenu, en: Skip to content }
+switchLanguage: { fr: English version, en: Version française }
+toggleTheme: { fr: Changer de thème, en: Toggle theme }
+newTab: { fr: (s'ouvre dans un nouvel onglet), en: (opens in a new tab) }
+notFound:
+  fr: Cette page n'existe pas.
+  en: This page does not exist.
+backHome: { fr: Retour à l'accueil, en: Back to home }
+privateCode: { fr: Code privé, en: Private code }

@@ -1,0 +1,28 @@
+---
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+import Education from './Education.astro';
+import Languages from './Languages.astro';
+import Volunteering from './Volunteering.astro';
+import Contact from './Contact.astro';
+import CustomSection from './CustomSection.astro';
+import { getSections, getUi } from '../lib/content';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ui = await getUi();
+const sections = await getSections();
+const builtIns = { hero: Hero, about: About, experience: Experience, projects: Projects, skills: Skills, education: Education, languages: Languages, volunteering: Volunteering, contact: Contact } as const;
+---
+{sections.map((s) => {
+  if (s.kind === 'custom') {
+    if (!s.custom.enabled) return null;
+    return <CustomSection lang={lang} id={s.id} title={s.title ? t(s.title, lang) : t(s.custom.title, lang)} section={s.custom} />;
+  }
+  const Component = builtIns[s.id as keyof typeof builtIns];
+  const title = s.title ? t(s.title, lang) : t(ui.sectionTitles[s.id], lang);
+  return <Component lang={lang} id={s.id} title={title} />;
+})}

@@ -1,0 +1,65 @@
+- id: bnp-paribas
+  company: BNP Paribas
+  role:
+    fr: Software Engineer, alternance
+    en: Software Engineer, apprenticeship
+  type:
+    fr: Pôle IT du groupe, secteur bancaire
+    en: Group IT, banking
+  start: "2025-09"
+  end: present
+  location:
+    fr: Montreuil (hybride)
+    en: Montreuil, France (hybrid)
+  highlights:
+    fr:
+      - Services backend et API REST en TypeScript (Node.js, NestJS) et Python, couverts par des tests, conteneurisés et déployés via CI/CD.
+      - Robots d'automatisation du cycle de vie de plus de 300 logiciels internes via 3 API, dont Microsoft Graph, qui automatisent entièrement des opérations quotidiennes auparavant manuelles.
+      - Rapports quotidiens automatisés qui traduisent les erreurs techniques en actions concrètes ; automatisations présentées à d'autres équipes pour leurs tâches manuelles.
+      - Migration d'API et de traitements on-premise vers IBM Cloud avec GitLab CI/CD, Kubernetes et gestion des secrets (HashiCorp Vault).
+      - Résolution d'incidents, débogage et rétro-ingénierie d'API (Python, TypeScript, PowerShell) au sein d'une équipe Agile Scrum.
+    en:
+      - Backend services and REST APIs in TypeScript (Node.js, NestJS) and Python, covered by tests, containerised and deployed through CI/CD.
+      - Automation robots managing the lifecycle of 300+ internal software products through 3 APIs, including Microsoft Graph, fully automating daily operations that used to be manual.
+      - Automated daily reports that turn technical errors into concrete actions; automations presented to other teams for their own manual tasks.
+      - Migration of on-premise APIs and jobs to IBM Cloud with GitLab CI/CD, Kubernetes and secrets management (HashiCorp Vault).
+      - Incident resolution, debugging and API reverse engineering (Python, TypeScript, PowerShell) in an Agile Scrum team.
+  stack: [TypeScript, NestJS, Node.js, Python, PowerShell, GitLab CI/CD, Docker, Kubernetes, HashiCorp Vault, IBM Cloud, Microsoft Graph]
+
+- id: 1001-clicks
+  company: 1001 Clicks
+  role:
+    fr: Développeur full-stack, stage
+    en: Full-Stack Developer, internship
+  type:
+    fr: Stage
+    en: Internship
+  start: "2025-04"
+  end: "2025-06"
+  location:
+    fr: Paris
+    en: Paris, France
+  highlights:
+    fr:
+      - "Conception et développement complets d'une marketplace de réservation de prestations touristiques (Symfony, PostgreSQL, Docker) : catalogue avec recherche avancée, réservation, paiement en ligne Stripe, avis clients et back-office de modération pour 3 profils d'utilisateurs."
+    en:
+      - "Designed and built a complete booking marketplace for tourism services (Symfony, PostgreSQL, Docker): catalogue with advanced search, booking, Stripe online payment, customer reviews and a moderation back-office for 3 user profiles."
+  stack: [Symfony, PHP, PostgreSQL, Docker, Stripe]
+
+- id: sonelgaz
+  company: Sonelgaz
+  role:
+    fr: Administrateur de bases de données / Analyste de données, stage
+    en: Database Administrator / Data Analyst, internship
+  type:
+    fr: Stage
+    en: Internship
+  start: "2023-10"
+  end: "2023-11"
+  # no location on purpose
+  highlights:
+    fr:
+      - Administration de bases PostgreSQL (surveillance, sauvegardes et restauration de données) et analyse de données opérationnelles sous Excel et Power BI pour le suivi des processus internes.
+    en:
+      - Administered PostgreSQL databases (monitoring, backups and data restoration) and analysed operational data in Excel and Power BI to track internal processes.
+  stack: [PostgreSQL, Excel, Power BI]

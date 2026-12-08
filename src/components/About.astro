@@ -1,0 +1,12 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { getSite } from '../lib/content';
+import { t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; id: string; title: string }
+const { lang, id, title } = Astro.props;
+const site = await getSite();
+---
+<section id={id} aria-labelledby={`${id}-title`} class="py-16">
+  <SectionHeading id={id} title={title} />
+  <p class="max-w-3xl text-lg leading-relaxed text-ink">{t(site.about, lang)}</p>
+</section>

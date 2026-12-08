@@ -20,15 +20,6 @@ const highlights = tl(p.highlights, lang);
 const visual = !compact && (p.image || p.diagram);
 ---
 <article class:list={['spotlight border-gradient overflow-hidden rounded-3xl', visual && 'lg:grid lg:grid-cols-2']} data-reveal>
-  {visual && (
-    <div class:list={['bg-dots flex items-center border-b border-line bg-raised/40 lg:border-b-0', flip ? 'lg:order-1 lg:border-r' : 'lg:order-2 lg:border-l']}>
-      {p.image ? (
-        <img src={p.image} alt={t(p.imageAlt, lang)} loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
-      ) : p.diagram && (
-        <div class="w-full sm:p-4"><Diagram diagram={p.diagram} lang={lang} uid={uid} height={400} /></div>
-      )}
-    </div>
-  )}
   <div class:list={['flex flex-col', compact ? 'h-full p-6 sm:p-7' : 'p-7 sm:p-10', flip ? 'lg:order-2' : 'lg:order-1']}>
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="font-mono text-xs text-muted">{t(p.subtitle, lang)}</p>
@@ -49,4 +40,13 @@ const visual = !compact && (p.image || p.diagram);
       </div>
     )}
   </div>
+  {visual && (
+    <div class:list={['bg-dots flex items-center border-t border-line bg-raised/40 lg:border-t-0', flip ? 'lg:order-1 lg:border-r' : 'lg:order-2 lg:border-l']}>
+      {p.image ? (
+        <img src={p.image} alt={t(p.imageAlt, lang)} loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
+      ) : p.diagram && (
+        <div class="w-full sm:p-4"><Diagram diagram={p.diagram} lang={lang} uid={uid} height={400} /></div>
+      )}
+    </div>
+  )}
 </article>

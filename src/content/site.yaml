@@ -38,8 +38,8 @@ links:
 cv:   # small link in the footer
   file: /cv/Anes_ABDELLI_CV.pdf
   label:
-    fr: Télécharger mon CV (PDF)
-    en: Download my CV (PDF)
+    fr: CV (PDF)
+    en: CV (PDF)
   showInHero: false
 contactForm:
   endpoint: ""          # paste a Formspree endpoint here later to enable a form; empty = mailto only

@@ -22,7 +22,7 @@ const last = rest.join(' ');
         <span class="relative flex h-2 w-2" aria-hidden="true"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent2 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-accent2"></span></span>
         {t(site.title, lang)} · {t(site.location, lang)}
       </p>
-      <h1 id={`${id}-title`} class="font-display text-[clamp(3.4rem,10vw,8rem)] font-bold leading-[0.88] tracking-[-0.045em] text-ink" data-reveal style="--d:80ms">
+      <h1 id={`${id}-title`} class="font-display text-[clamp(3.6rem,17vw,8rem)] lg:text-[clamp(3.4rem,10vw,8rem)] font-bold leading-[0.88] tracking-[-0.045em] text-ink" data-reveal style="--d:80ms">
         {first}<br /><span class="text-gradient">{last}</span>
       </h1>
       <p class="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl" data-reveal style="--d:160ms">{t(site.aboutLead ?? site.tagline, lang)}</p>

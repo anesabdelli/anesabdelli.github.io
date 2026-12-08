@@ -35,7 +35,7 @@
   end: "2025-06"
   location:
     fr: Paris
-    en: Paris, France
+    en: Paris
   highlights:
     fr:
       - "Conception et développement complets d'une marketplace de réservation de prestations touristiques (Symfony, PostgreSQL, Docker) : catalogue avec recherche avancée, réservation, paiement en ligne Stripe, avis clients et back-office de modération pour 3 profils d'utilisateurs."

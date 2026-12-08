@@ -61,9 +61,9 @@ const sources = nodes.filter((n) => edges.some((e) => e.from.id === n.id)).map((
 const mono = 'JetBrains Mono Variable, ui-monospace, monospace';
 ---
 <div class="diagram">
-  <svg viewBox={`0 0 ${W} ${H}`} class="hidden h-auto w-full sm:block" role="img" aria-label={edges.map((e) => `${e.from.label} → ${e.to.label}`).join(', ')}>
+  <svg viewBox={`0 0 ${W} ${H}`} class="mx-auto hidden h-auto w-full max-w-[560px] sm:block" role="img" aria-label={edges.map((e) => `${e.from.label} → ${e.to.label}`).join(', ')}>
     <defs>
-      <linearGradient id={`g-${uid}`} x1="0" x2="1" y1="0" y2="1">
+      <linearGradient id={`g-${uid}`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2={H}>
         <stop offset="0" stop-color="var(--flow-a)" />
         <stop offset="1" stop-color="var(--flow-b)" />
       </linearGradient>
@@ -105,7 +105,7 @@ const mono = 'JetBrains Mono Variable, ui-monospace, monospace';
         <ul class="mt-2 space-y-1.5">
           {out.map((e) => (
             <li class="flex flex-wrap gap-x-2 text-muted">
-              <span class="whitespace-nowrap text-accent-text"><span aria-hidden="true">↳ </span>{e.label}</span>
+              {e.label && <span class="whitespace-nowrap text-accent-text"><span aria-hidden="true">↳ </span>{e.label}</span>}
               <span class="whitespace-nowrap text-ink"><span aria-hidden="true">→ </span>{e.to.label}</span>
             </li>
           ))}

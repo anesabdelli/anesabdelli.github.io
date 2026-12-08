@@ -18,7 +18,7 @@
   --c-accent-text: color-mix(in oklab, var(--accent) 72%, black);
   --c-grid: rgba(11, 11, 18, 0.045);
   --glow-strength: 0.18;
-  --c-edge: #c9c9d6;
+  --c-edge: #a5a5b8;
   --flow-a: color-mix(in oklab, var(--accent) 80%, black);
   --flow-b: color-mix(in oklab, var(--accent2) 55%, black);
   color-scheme: light;
@@ -33,7 +33,7 @@
   --c-accent-text: color-mix(in oklab, var(--accent) 62%, white);
   --c-grid: rgba(255, 255, 255, 0.035);
   --glow-strength: 0.32;
-  --c-edge: rgba(255, 255, 255, 0.14);
+  --c-edge: rgba(255, 255, 255, 0.3);
   --flow-a: var(--accent);
   --flow-b: var(--accent2);
   color-scheme: dark;

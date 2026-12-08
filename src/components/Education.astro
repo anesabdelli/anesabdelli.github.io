@@ -2,21 +2,19 @@
 import SectionHeading from './SectionHeading.astro';
 import { getEducation } from '../lib/content';
 import { t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; id: string; title: string }
-const { lang, id, title } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; index?: number }
+const { lang, id, title, index } = Astro.props;
 const items = await getEducation();
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-16">
-  <SectionHeading id={id} title={title} />
-  <ul class="space-y-6">
-    {items.map((e) => (
-      <li class="rounded-xl border border-line bg-surface p-5">
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <h3 class="font-semibold text-ink">{t(e.degree, lang)}</h3>
-          <p class="text-sm text-muted">{e.start} – {e.end}</p>
-        </div>
-        <p class="mt-1 text-accent">{[e.school, t(e.location, lang)].filter(Boolean).join(' · ')}</p>
-        {e.details && <p class="mt-2 text-sm text-muted">{t(e.details, lang)}</p>}
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+  <SectionHeading id={id} title={title} index={index} />
+  <ul class="grid gap-6 lg:grid-cols-3">
+    {items.map((e, i) => (
+      <li class="spotlight border-gradient flex flex-col rounded-3xl p-7" data-reveal style={`--d:${i * 80}ms`}>
+        <p class="font-mono text-xs text-muted">{e.start} — {e.end}</p>
+        <h3 class="mt-4 font-display text-xl font-semibold leading-snug tracking-tight text-ink">{t(e.degree, lang)}</h3>
+        <p class="mt-3 text-sm text-accent-text">{[e.school, t(e.location, lang)].filter(Boolean).join(' · ')}</p>
+        {e.details && <p class="mt-auto pt-6 text-sm leading-relaxed text-muted">{t(e.details, lang)}</p>}
       </li>
     ))}
   </ul>

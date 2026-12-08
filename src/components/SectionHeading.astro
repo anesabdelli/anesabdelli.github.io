@@ -1,7 +1,10 @@
 ---
-interface Props { id: string; title: string }
-const { id, title } = Astro.props;
+interface Props { id: string; title: string; index?: number }
+const { id, title, index } = Astro.props;
+const num = index !== undefined ? String(index).padStart(2, '0') : undefined;
 ---
-<h2 id={`${id}-title`} class="mb-8 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-  <span class="mr-3 inline-block h-1 w-8 rounded-full bg-accent align-middle" aria-hidden="true"></span>{title}
-</h2>
+<div class="mb-12 flex items-end gap-5 sm:mb-16" data-reveal>
+  {num && <span class="font-mono text-sm text-accent-text" aria-hidden="true">{num}</span>}
+  <h2 id={`${id}-title`} class="font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">{title}</h2>
+  <span class="mb-3 hidden h-px flex-1 bg-gradient-to-r from-line to-transparent sm:block" aria-hidden="true"></span>
+</div>

@@ -3,23 +3,23 @@ import SectionHeading from './SectionHeading.astro';
 import ProjectCard from './ProjectCard.astro';
 import { getProjects, getUi } from '../lib/content';
 import { t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; id: string; title: string }
-const { lang, id, title } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; index?: number }
+const { lang, id, title, index } = Astro.props;
 const ui = await getUi();
 const projects = await getProjects();
 const featured = projects.filter((p) => p.featured);
 const others = projects.filter((p) => !p.featured);
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-16">
-  <SectionHeading id={id} title={title} />
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+  <SectionHeading id={id} title={title} index={index} />
   <div class="grid gap-6 lg:grid-cols-2">
-    {featured.map((p) => <ProjectCard lang={lang} project={p} />)}
+    {featured.map((p, i) => <ProjectCard lang={lang} project={p} n={i + 1} wide={i === 0} />)}
   </div>
   {others.length > 0 && (
     <>
-      <h3 class="mb-5 mt-12 text-lg font-semibold text-ink">{t(ui.sectionTitles.otherProjects, lang)}</h3>
+      <h3 class="mb-6 mt-20 font-mono text-xs uppercase tracking-[0.2em] text-muted" data-reveal>{t(ui.sectionTitles.otherProjects, lang)}</h3>
       <div class="grid gap-6 md:grid-cols-2">
-        {others.map((p) => <ProjectCard lang={lang} project={p} compact />)}
+        {others.map((p, i) => <ProjectCard lang={lang} project={p} n={featured.length + i + 1} compact />)}
       </div>
     </>
   )}

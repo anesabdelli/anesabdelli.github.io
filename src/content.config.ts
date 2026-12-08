@@ -32,7 +32,9 @@ const site = defineCollection({
     title: L,
     tagline: L,
     location: L,
-    availability: L,
+    availability: L.optional(),
+    heroStack: z.array(z.string()).default([]),
+    aboutLead: L.optional(),
     about: L,
     email: z.email(),
     photo: z.string().optional(),
@@ -45,7 +47,10 @@ const site = defineCollection({
       ogImage: z.string(),
       keywords: z.array(z.string()),
     }),
-    theme: z.object({ accent: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be a hex colour like "#1F3A5F"') }),
+    theme: z.object({
+      accent: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be a hex colour like "#7C5CFF"'),
+      accent2: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be a hex colour like "#22D3EE"').default('#22D3EE'),
+    }),
     sections: z.array(z.object({ id: z.string(), enabled: z.boolean(), title: L.optional() })),
   }),
 });
@@ -74,6 +79,7 @@ const projects = defineCollection({
     name: z.string(),
     subtitle: L,
     description: L,
+    flow: z.array(L).default([]),
     highlights: LList,
     stack: z.array(z.string()),
     links: z.array(Link).default([]),
@@ -130,7 +136,7 @@ const ui = defineCollection({
       viewProjects: L, downloadCv: L, contact: L, sourceCode: L, liveDemo: L, copyEmail: L, copied: L, send: L,
     }),
     sectionTitles: z.record(z.string(), L),
-    contact: z.object({ intro: L, formName: L, formEmail: L, formMessage: L }),
+    contact: z.object({ heading: L, intro: L, formName: L, formEmail: L, formMessage: L }),
     present: L,
     since: L,
     skipToContent: L,
@@ -140,6 +146,8 @@ const ui = defineCollection({
     notFound: L,
     backHome: L,
     privateCode: L,
+    scroll: L,
+    featured: L,
   }),
 });
 

@@ -1,19 +1,24 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import Tag from './Tag.astro';
 import { getSkills } from '../lib/content';
 import { t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; id: string; title: string }
-const { lang, id, title } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; index?: number }
+const { lang, id, title, index } = Astro.props;
 const groups = await getSkills();
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-16">
-  <SectionHeading id={id} title={title} />
-  <dl class="grid gap-6 sm:grid-cols-2">
-    {groups.map((g) => (
-      <div class="rounded-xl border border-line bg-surface p-5">
-        <dt class="mb-3 font-semibold text-ink">{t(g.label, lang)}</dt>
-        <dd><ul class="flex flex-wrap gap-2">{g.items.map((s) => <Tag>{t(s, lang)}</Tag>)}</ul></dd>
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+  <SectionHeading id={id} title={title} index={index} />
+  <dl class="divide-y divide-line border-y border-line">
+    {groups.map((g, i) => (
+      <div class="grid gap-4 py-7 sm:grid-cols-[16rem_1fr] sm:items-baseline" data-reveal style={`--d:${i * 60}ms`}>
+        <dt class="flex items-baseline gap-3 font-display text-lg font-medium text-ink"><span class="font-mono text-xs text-accent-text">{String(i + 1).padStart(2, '0')}</span>{t(g.label, lang)}</dt>
+        <dd>
+          <ul class="flex flex-wrap gap-x-2 gap-y-3">
+            {g.items.map((s) => (
+              <li class="rounded-xl border border-line bg-surface px-3.5 py-2 text-[0.95rem] text-ink transition-colors hover:border-accent-text/50">{t(s, lang)}</li>
+            ))}
+          </ul>
+        </dd>
       </div>
     ))}
   </dl>

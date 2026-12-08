@@ -1,4 +1,5 @@
 - id: chuken
+  flow: [Angular, Spring Boot, PostgreSQL, Azure]   # boxes of the diagram on the card, left to right
   name: Chuken
   subtitle:
     fr: Plateforme d'assurance santé animale
@@ -20,10 +21,6 @@
     - label: { fr: Démo en ligne, en: Live demo }
       url: https://frontend-6687bb.gitlab.io
       icon: demo
-  image: /images/projects/chuken.webp
-  imageAlt:
-    fr: Page d'accueil de la plateforme Chuken
-    en: Chuken platform home page
   note:
     fr: Code source privé (projet d'équipe).
     en: Source code is private (team project).
@@ -31,6 +28,7 @@
   visible: true
 
 - id: eventbyte
+  flow: [Keycloak, Spring Boot, RabbitMQ, Redis, Stripe]   # boxes of the diagram on the card, left to right
   name: EventByte
   subtitle:
     fr: Backend de billetterie d'événements
@@ -56,6 +54,7 @@
   visible: true
 
 - id: hackathon-project0
+  flow: [Python, Ollama, LLM]   # boxes of the diagram on the card, left to right
   name: Hackathon Project0
   badge:
     fr: 1re place
@@ -79,6 +78,7 @@
   visible: true
 
 - id: socialapp
+  flow: [Spring Boot, SSE, PostgreSQL]   # boxes of the diagram on the card, left to right
   name: SocialApp
   subtitle:
     fr: API de messagerie temps réel
@@ -96,6 +96,7 @@
   visible: true
 
 - id: angular-banking-app
+  flow: [Angular, Guards, Interceptor]   # boxes of the diagram on the card, left to right
   name: Angular Banking App
   subtitle:
     fr: Front-end de banque en ligne
@@ -113,6 +114,7 @@
   visible: true
 
 - id: job-tracker
+  flow: [Angular, Spring Boot, PostgreSQL]   # boxes of the diagram on the card, left to right
   name: Job Application Tracker
   subtitle:
     fr: Suivi de candidatures (kanban)

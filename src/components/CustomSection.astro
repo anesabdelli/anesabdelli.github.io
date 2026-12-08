@@ -4,12 +4,12 @@ import SectionHeading from './SectionHeading.astro';
 import type { getCustomSections } from '../lib/content';
 import type { Lang } from '../lib/i18n';
 type Custom = NonNullable<Awaited<ReturnType<typeof getCustomSections>> extends Map<string, infer V> ? V : never>;
-interface Props { lang: Lang; id: string; title: string; section: Custom }
-const { lang, id, title, section } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; section: Custom; index?: number }
+const { lang, id, title, section, index } = Astro.props;
 const entry = lang === 'en' && section.en ? section.en : section.fr;
 const { Content } = await render(entry);
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-16">
-  <SectionHeading id={id} title={title} />
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+  <SectionHeading id={id} title={title} index={index} />
   <div class="prose-custom max-w-3xl text-ink"><Content /></div>
 </section>

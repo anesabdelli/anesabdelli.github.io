@@ -1,41 +1,49 @@
 ---
-import SectionHeading from './SectionHeading.astro';
 import LinkButton from './LinkButton.astro';
 import Icon from './Icon.astro';
 import { getSite, getUi } from '../lib/content';
 import { t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; id: string; title: string }
-const { lang, id, title } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; index?: number }
+const { lang, id, title, index } = Astro.props;
 const site = await getSite();
 const ui = await getUi();
-const input = 'w-full rounded-lg border border-line bg-bg px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-accent';
+const input = 'w-full rounded-xl border border-line bg-bg px-4 py-3 text-ink';
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-16">
-  <SectionHeading id={id} title={title} />
-  <p class="max-w-2xl text-lg text-ink">{t(ui.contact.intro, lang)}</p>
-  <div class="mt-6 flex flex-wrap items-center gap-3">
-    <a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 text-lg font-medium text-accent underline-offset-4 hover:underline">
-      <Icon name="mail" />{site.email}
-    </a>
-    <button type="button" data-copy={site.email} data-copied={t(ui.buttons.copied, lang)} class="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-1.5 text-sm text-muted hover:border-accent hover:text-accent">
-      <Icon name="copy" class="h-4 w-4" /><span data-copy-label>{t(ui.buttons.copyEmail, lang)}</span>
-    </button>
-    <span class="sr-only" aria-live="polite" data-copy-status></span>
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+  <div class="border-gradient relative overflow-hidden rounded-[2rem] px-6 py-16 sm:px-14 sm:py-24" data-reveal>
+    <div class="pointer-events-none absolute inset-0 -z-0" aria-hidden="true">
+      <div class="aurora aurora-1 -left-20 -top-24 h-72 w-72"></div>
+      <div class="aurora aurora-2 -bottom-24 right-0 h-72 w-72"></div>
+    </div>
+    <div class="relative">
+      <p class="font-mono text-sm text-accent-text">{index !== undefined && <span>{String(index).padStart(2, '0')} · </span>}{title}</p>
+      <h2 id={`${id}-title`} class="mt-6 font-display text-[clamp(3rem,9vw,7rem)] font-bold leading-[0.95] tracking-[-0.04em] text-ink">{t(ui.contact.heading, lang)}</h2>
+      <p class="mt-6 max-w-xl text-lg text-muted">{t(ui.contact.intro, lang)}</p>
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a href={`mailto:${site.email}`} class="group inline-flex items-center gap-3 break-all font-display text-xl font-medium text-ink sm:text-3xl">
+          <span class="bg-gradient-to-r from-accent to-accent2 bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">{site.email}</span>
+        </a>
+        <button type="button" data-copy={site.email} data-copied={t(ui.buttons.copied, lang)} class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-2 font-mono text-xs text-muted hover:text-ink">
+          <Icon name="copy" class="h-3.5 w-3.5" /><span data-copy-label>{t(ui.buttons.copyEmail, lang)}</span>
+        </button>
+        <span class="sr-only" aria-live="polite" data-copy-status></span>
+      </div>
+      <div class="mt-12 flex flex-wrap items-center gap-3">
+        {site.links.filter((l) => l.icon !== 'mail').map((l) => (
+          <LinkButton href={l.url} lang={lang} icon={l.icon ?? 'external'}>{t(l.label, lang)}</LinkButton>
+        ))}
+        <LinkButton href={site.cv.file} lang={lang} icon="download" download>{t(site.cv.label, lang)}</LinkButton>
+      </div>
+      {site.contactForm.endpoint && (
+        <form action={site.contactForm.endpoint} method="POST" class="mt-12 grid max-w-xl gap-4">
+          <label class="grid gap-1.5 text-sm text-muted">{t(ui.contact.formName, lang)}<input name="name" required autocomplete="name" class={input} /></label>
+          <label class="grid gap-1.5 text-sm text-muted">{t(ui.contact.formEmail, lang)}<input name="email" type="email" required autocomplete="email" class={input} /></label>
+          <label class="grid gap-1.5 text-sm text-muted">{t(ui.contact.formMessage, lang)}<textarea name="message" rows="5" required class={input}></textarea></label>
+          <button type="submit" class="justify-self-start rounded-full bg-ink px-5 py-3 text-sm font-medium text-bg">{t(ui.buttons.send, lang)}</button>
+        </form>
+      )}
+    </div>
   </div>
-  <div class="mt-6 flex flex-wrap items-center gap-3">
-    <LinkButton href={site.cv.file} lang={lang} icon="download" variant="primary" download>{t(site.cv.label, lang)}</LinkButton>
-    {site.links.filter((l) => l.icon !== 'mail').map((l) => (
-      <LinkButton href={l.url} lang={lang} icon={l.icon ?? 'external'}>{t(l.label, lang)}</LinkButton>
-    ))}
-  </div>
-  {site.contactForm.endpoint && (
-    <form action={site.contactForm.endpoint} method="POST" class="mt-10 grid max-w-xl gap-4">
-      <label class="grid gap-1 text-sm text-muted">{t(ui.contact.formName, lang)}<input name="name" required autocomplete="name" class={input} /></label>
-      <label class="grid gap-1 text-sm text-muted">{t(ui.contact.formEmail, lang)}<input name="email" type="email" required autocomplete="email" class={input} /></label>
-      <label class="grid gap-1 text-sm text-muted">{t(ui.contact.formMessage, lang)}<textarea name="message" rows="5" required class={input}></textarea></label>
-      <button type="submit" class="justify-self-start rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-strong">{t(ui.buttons.send, lang)}</button>
-    </form>
-  )}
 </section>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {

@@ -2,11 +2,18 @@
 import SectionHeading from './SectionHeading.astro';
 import { getSite } from '../lib/content';
 import { t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; id: string; title: string }
-const { lang, id, title } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; index?: number }
+const { lang, id, title, index } = Astro.props;
 const site = await getSite();
+const text = t(site.about, lang);
+// First sentence stands out, the rest is softer.
+const cut = text.search(/[.!?]\s/);
+const lead = cut > 0 ? text.slice(0, cut + 1) : text;
+const rest = cut > 0 ? text.slice(cut + 2) : '';
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-16">
-  <SectionHeading id={id} title={title} />
-  <p class="max-w-3xl text-lg leading-relaxed text-ink">{t(site.about, lang)}</p>
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+  <SectionHeading id={id} title={title} index={index} />
+  <p class="max-w-5xl font-display text-[clamp(1.4rem,2.6vw,2.15rem)] font-medium leading-[1.45] tracking-tight text-muted" data-reveal>
+    <span class="text-ink">{lead}</span> {rest}
+  </p>
 </section>

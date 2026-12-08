@@ -1,41 +1,49 @@
 ---
 import Tag from './Tag.astro';
 import LinkButton from './LinkButton.astro';
+import ProjectFlow from './ProjectFlow.astro';
+
 import { t, tl, type Lang, type Localized, type LocalizedList } from '../lib/i18n';
 type ProjectLink = { label: Localized; url: string; icon?: 'github' | 'linkedin' | 'mail' | 'external' | 'demo' | 'download' };
 interface Props {
   lang: Lang;
+  n: number;
   compact?: boolean;
+  wide?: boolean;
   project: {
-    name: string; subtitle: Localized; description: Localized; highlights: LocalizedList; stack: string[];
+    name: string; subtitle: Localized; description: Localized; highlights: LocalizedList; stack: string[]; flow: Localized[];
     links: ProjectLink[]; image?: string; imageAlt?: Localized; badge?: Localized; note?: Localized;
   };
 }
-const { lang, project: p, compact = false } = Astro.props;
+const { lang, project: p, compact = false, wide = false, n } = Astro.props;
 const highlights = tl(p.highlights, lang);
-const wide = !compact && !!p.image;
+const uid = `${lang}-${n}`;
 ---
-<article class:list={['flex flex-col overflow-hidden rounded-xl border border-line bg-surface', compact && 'p-5', wide && 'lg:col-span-2 lg:flex-row']}>
-  {!compact && p.image && (
-    <img src={p.image} alt={t(p.imageAlt, lang)} width="784" height="490" loading="lazy" decoding="async" class="aspect-[16/10] w-full border-b border-line object-cover object-top lg:aspect-auto lg:w-1/2 lg:self-stretch lg:object-left-top lg:border-b-0 lg:border-r" />
-  )}
-  <div class:list={['flex flex-1 flex-col', compact ? '' : 'p-6']}>
-    <div class="flex flex-wrap items-center gap-2">
-      <h3 class:list={['font-semibold text-ink', compact ? 'text-lg' : 'text-xl']}>{p.name}</h3>
-      {p.badge && <span class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-on-accent">{t(p.badge, lang)}</span>}
+<article class:list={['spotlight border-gradient flex flex-col overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1', wide && 'lg:col-span-2 lg:grid lg:grid-cols-[1.05fr_1fr]']} data-reveal>
+  {!compact && (p.image ? (
+    <img src={p.image} alt={t(p.imageAlt, lang)} loading="lazy" decoding="async" class="aspect-[16/10] w-full border-b border-line object-cover object-top" />
+  ) : p.flow.length > 0 && (
+    <div class:list={['border-b border-line bg-raised/40', wide && 'lg:order-2 lg:flex lg:items-center lg:border-b-0 lg:border-l lg:p-6']}>
+      <ProjectFlow nodes={p.flow} lang={lang} uid={uid} vertical={wide} />
     </div>
-    <p class="mt-1 text-sm font-medium text-accent">{t(p.subtitle, lang)}</p>
-    <p class="mt-3 text-ink">{t(p.description, lang)}</p>
+  ))}
+  <div class:list={['flex flex-1 flex-col', compact ? 'p-6' : 'p-7 sm:p-9']}>
+    <div class="flex items-center justify-between gap-3 font-mono text-xs text-muted">
+      <span>{String(n).padStart(2, '0')} / {t(p.subtitle, lang)}</span>
+      {p.badge && <span class="rounded-full bg-gradient-to-r from-accent to-accent2 px-2.5 py-1 font-semibold text-[#07080d]">{t(p.badge, lang)}</span>}
+    </div>
+    <h3 class:list={['mt-4 font-display font-semibold tracking-tight text-ink', compact ? 'text-2xl' : 'text-3xl sm:text-4xl']}>{p.name}</h3>
+    <p class="mt-4 leading-relaxed text-muted">{t(p.description, lang)}</p>
     {highlights.length > 0 && (
-      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm text-ink marker:text-accent">
-        {highlights.map((h) => <li>{h}</li>)}
+      <ul class="mt-6 space-y-3 text-[0.95rem] leading-relaxed text-ink/90">
+        {highlights.map((h) => <li class="relative pl-6"><span class="absolute left-0 top-[0.7em] h-px w-3 bg-accent-text" aria-hidden="true"></span>{h}</li>)}
       </ul>
     )}
-    {p.stack.length > 0 && <ul class="mt-5 flex flex-wrap gap-2">{p.stack.map((s) => <Tag>{s}</Tag>)}</ul>}
+    {p.stack.length > 0 && <ul class="mt-7 flex flex-wrap gap-2">{p.stack.map((s) => <Tag>{s}</Tag>)}</ul>}
     {(p.links.length > 0 || p.note) && (
-      <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
-        {p.links.map((l) => <LinkButton href={l.url} lang={lang} icon={l.icon ?? 'external'} variant="ghost">{t(l.label, lang)}</LinkButton>)}
-        {p.note && <p class="text-sm text-muted">{t(p.note, lang)}</p>}
+      <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-8">
+        {p.links.map((l) => <LinkButton href={l.url} lang={lang} variant="ghost">{t(l.label, lang)}</LinkButton>)}
+        {p.note && <p class="font-mono text-xs text-muted">{t(p.note, lang)}</p>}
       </div>
     )}
   </div>

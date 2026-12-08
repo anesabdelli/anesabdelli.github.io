@@ -3,13 +3,13 @@ import SectionHeading from './SectionHeading.astro';
 import ExperienceItem from './ExperienceItem.astro';
 import { getExperience } from '../lib/content';
 import type { Lang } from '../lib/i18n';
-interface Props { lang: Lang; id: string; title: string }
-const { lang, id, title } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; index?: number }
+const { lang, id, title, index } = Astro.props;
 const items = await getExperience();
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-16">
-  <SectionHeading id={id} title={title} />
-  <ol class="border-l border-line">
-    {items.map((item) => <ExperienceItem lang={lang} item={item} />)}
+<section id={id} aria-labelledby={`${id}-title`} class="py-20 sm:py-28">
+  <SectionHeading id={id} title={title} index={index} />
+  <ol class="-mx-5 space-y-2 sm:-mx-8">
+    {items.map((item, i) => <ExperienceItem lang={lang} item={item} n={i + 1} />)}
   </ol>
 </section>

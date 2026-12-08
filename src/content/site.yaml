@@ -5,12 +5,11 @@ title:
 tagline:
   fr: Java & TypeScript · Spring Boot · Angular · NestJS
   en: Java & TypeScript · Spring Boot · Angular · NestJS
+# Shown in the code card of the hero.
+heroStack: [Java, TypeScript, Spring Boot, Angular, NestJS]
 location:
   fr: Paris, France
   en: Paris, France
-availability:
-  fr: Disponible en CDI en septembre 2027.
-  en: Available for a permanent role from September 2027.
 email: anesabdelli6662@gmail.com
 links:
   - label: GitHub
@@ -27,18 +26,19 @@ cv:
   label:
     fr: Télécharger mon CV (PDF)
     en: Download my CV (PDF)
-  showInHero: true
+  showInHero: false
 contactForm:
   endpoint: ""          # paste a Formspree endpoint here later to enable a form; empty = mailto only
 seo:
   siteUrl: https://anesabdelli.github.io
   description:
-    fr: Anes Abdelli, ingénieur logiciel Java et TypeScript (Spring Boot, Angular, NestJS), en alternance chez BNP Paribas, disponible en CDI en septembre 2027.
-    en: Anes Abdelli, Java and TypeScript software engineer (Spring Boot, Angular, NestJS), apprentice at BNP Paribas, available for a permanent role from September 2027.
+    fr: Portfolio d'Anes Abdelli, ingénieur logiciel Java et TypeScript (Spring Boot, Angular, NestJS) chez BNP Paribas. Projets, expérience et stack.
+    en: Portfolio of Anes Abdelli, Java and TypeScript software engineer (Spring Boot, Angular, NestJS) at BNP Paribas. Projects, experience and stack.
   ogImage: /og-image.png
   keywords: [Anes Abdelli, ingénieur logiciel, software engineer, Java, Spring Boot, TypeScript, Angular, NestJS, Paris]
 theme:
-  accent: "#1F3A5F"
+  accent: "#7C5CFF"    # main colour (buttons, highlights)
+  accent2: "#22D3EE"   # second colour of the gradients
 sections:
   - { id: hero, enabled: true }
   - { id: about, enabled: true }
@@ -49,18 +49,19 @@ sections:
   - { id: languages, enabled: true }
   - { id: volunteering, enabled: true }
   - { id: contact, enabled: true }
+# Big statement at the top of the About section, then the paragraph.
+aboutLead:
+  fr: Je conçois des services backend et des applications complètes, de l'architecture jusqu'au déploiement.
+  en: I design backend services and full applications, from architecture all the way to deployment.
 about:
   fr: >-
-    En dernière année de Bac+5 à l'ESIEE-IT x B-School by BNP Paribas, je suis en alternance chez BNP Paribas
-    depuis septembre 2025 comme Software Engineer. Au quotidien, je développe des services backend en
-    TypeScript (NestJS) et des automatisations en Python, livrés par CI/CD GitLab sur Docker et Kubernetes.
-    En dehors de l'entreprise, je construis des applications complètes en Java avec Spring Boot et Angular,
-    avec une attention particulière à l'architecture, aux tests et au déploiement. Je recherche un poste
-    d'ingénieur logiciel ou un graduate programme à partir de septembre 2027.
+    Software Engineer chez BNP Paribas depuis septembre 2025, en alternance avec un Bac+5 à l'ESIEE-IT x B-School
+    by BNP Paribas. Au quotidien, je développe des services backend en TypeScript (NestJS) et des automatisations
+    en Python, livrés par CI/CD GitLab sur Docker et Kubernetes. En dehors de l'entreprise, je construis des
+    applications complètes en Java avec Spring Boot et Angular, avec une attention particulière à l'architecture,
+    aux tests et au déploiement.
   en: >-
-    I'm in the final year of a Master's degree (Bac+5) at ESIEE-IT x B-School by BNP Paribas, working as a
-    Software Engineer apprentice at BNP Paribas since September 2025. Day to day I build backend services in
-    TypeScript (NestJS) and automation in Python, shipped through GitLab CI/CD on Docker and Kubernetes.
-    Outside work I build full applications in Java with Spring Boot and Angular, with a focus on architecture,
-    testing and deployment. I'm looking for a software engineer role or a graduate programme starting
-    September 2027.
+    Software Engineer at BNP Paribas since September 2025, as an apprentice alongside a Master's degree (Bac+5) at
+    ESIEE-IT x B-School by BNP Paribas. Day to day I build backend services in TypeScript (NestJS) and automation in
+    Python, shipped through GitLab CI/CD on Docker and Kubernetes. Outside work I build full applications in Java
+    with Spring Boot and Angular, with a focus on architecture, testing and deployment.

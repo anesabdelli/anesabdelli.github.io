@@ -2,22 +2,24 @@
 import SectionHeading from './SectionHeading.astro';
 import { getVolunteering, getUi } from '../lib/content';
 import { t, type Lang } from '../lib/i18n';
-interface Props { lang: Lang; id: string; title: string }
-const { lang, id, title } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; index?: number }
+const { lang, id, title, index } = Astro.props;
 const ui = await getUi();
 const items = await getVolunteering();
 ---
-<section id={id} aria-labelledby={`${id}-title`} class="py-16">
-  <SectionHeading id={id} title={title} />
-  <ul class="space-y-4">
+<section id={id} aria-labelledby={`${id}-title`} class="py-14 sm:py-20">
+  <SectionHeading id={id} title={title} index={index} />
+  <ul class="space-y-6">
     {items.map((v) => (
-      <li class="rounded-xl border border-line bg-surface p-5">
-        <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-          <h3 class="font-semibold text-ink">{v.organisation}</h3>
-          {v.since && <p class="text-sm text-muted">{t(ui.since, lang)} {v.since}</p>}
+      <li class="spotlight border-gradient grid gap-4 rounded-3xl p-7 sm:grid-cols-[1fr_auto] sm:items-center sm:p-9" data-reveal>
+        <div>
+          <h3 class="font-display text-2xl font-semibold tracking-tight text-ink">{v.organisation}</h3>
+          <p class="mt-2 text-muted">{t(v.description, lang)}</p>
         </div>
-        {v.location && <p class="mt-1 text-accent">{t(v.location, lang)}</p>}
-        <p class="mt-2 text-ink">{t(v.description, lang)}</p>
+        <p class="font-mono text-xs text-muted sm:text-right">
+          {v.location && <span class="block text-accent-text">{t(v.location, lang)}</span>}
+          {v.since && <span>{t(ui.since, lang)} {v.since}</span>}
+        </p>
       </li>
     ))}
   </ul>

@@ -17,12 +17,13 @@ const ui = await getUi();
 const sections = await getSections();
 const builtIns = { hero: Hero, about: About, experience: Experience, projects: Projects, skills: Skills, education: Education, languages: Languages, volunteering: Volunteering, contact: Contact } as const;
 ---
-{sections.map((s) => {
+{sections.map((s, i) => {
+  const index = sections[0]?.id === 'hero' ? i : i + 1;
   if (s.kind === 'custom') {
     if (!s.custom.enabled) return null;
-    return <CustomSection lang={lang} id={s.id} title={s.title ? t(s.title, lang) : t(s.custom.title, lang)} section={s.custom} />;
+    return <CustomSection lang={lang} id={s.id} title={s.title ? t(s.title, lang) : t(s.custom.title, lang)} section={s.custom} index={index} />;
   }
   const Component = builtIns[s.id as keyof typeof builtIns];
   const title = s.title ? t(s.title, lang) : t(ui.sectionTitles[s.id], lang);
-  return <Component lang={lang} id={s.id} title={title} />;
+  return <Component lang={lang} id={s.id} title={title} index={index} />;
 })}

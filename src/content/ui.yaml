@@ -22,9 +22,10 @@ sectionTitles:
   volunteering: { fr: Engagement associatif, en: Volunteering }
   contact: { fr: Contact, en: Contact }
 contact:
+  heading: { fr: Parlons-en., en: Let's talk. }
   intro:
-    fr: Une offre, une question ou un graduate programme ? Écrivez-moi.
-    en: A job offer, a question or a graduate programme? Get in touch.
+    fr: Un projet, une idée ou une question ? Écrivez-moi.
+    en: A project, an idea or a question? Get in touch.
   formName: { fr: Nom, en: Name }
   formEmail: { fr: Email, en: Email }
   formMessage: { fr: Message, en: Message }
@@ -39,3 +40,5 @@ notFound:
   en: This page does not exist.
 backHome: { fr: Retour à l'accueil, en: Back to home }
 privateCode: { fr: Code privé, en: Private code }
+scroll: { fr: Défiler, en: Scroll }
+featured: { fr: Projet phare, en: Featured }

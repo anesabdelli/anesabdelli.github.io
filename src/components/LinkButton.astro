@@ -13,12 +13,12 @@ interface Props {
 const { href, lang, icon, variant = 'secondary', download = false, label } = Astro.props;
 const ui = await getUi();
 const external = /^https?:\/\//.test(href);
-const base = 'inline-flex items-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+const base = 'group inline-flex items-center gap-2 text-sm font-medium transition-all duration-200';
 const styles = {
-  primary: 'bg-accent px-4 py-2.5 text-on-accent hover:bg-accent-strong',
-  secondary: 'border border-line bg-surface px-4 py-2.5 text-ink hover:border-accent hover:text-accent',
-  ghost: 'px-1 py-1 text-accent underline-offset-4 hover:underline',
-  icon: 'p-2 text-muted hover:text-accent',
+  primary: 'rounded-full bg-ink px-5 py-3 text-bg hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_var(--accent)]',
+  secondary: 'rounded-full border border-line bg-surface/60 px-5 py-3 text-ink backdrop-blur hover:-translate-y-0.5 hover:border-accent-text/60',
+  ghost: 'font-mono text-[0.8rem] text-accent-text hover:text-ink',
+  icon: 'rounded-full p-2.5 text-muted hover:bg-raised hover:text-ink',
 };
 ---
 <a
@@ -32,4 +32,5 @@ const styles = {
   {icon && <Icon name={icon} class={variant === 'icon' ? 'h-6 w-6' : 'h-4 w-4'} />}
   {variant !== 'icon' && <slot />}
   {variant !== 'icon' && external && <span class="sr-only">{t(ui.newTab, lang)}</span>}
+  {variant === 'ghost' && <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>}
 </a>

@@ -1,56 +1,113 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* --accent is injected from site.yaml (theme.accent) in BaseLayout. */
+/* --accent and --accent2 come from site.yaml (theme) and are injected in BaseLayout. */
 :root {
-  --accent: #1f3a5f;
-  --c-bg: #ffffff;
-  --c-surface: #f8fafc;
-  --c-ink: #0f172a;
-  --c-muted: #475569;
-  --c-line: #e2e8f0;
-  --c-accent: var(--accent);
-  --c-accent-strong: color-mix(in oklab, var(--accent) 80%, black);
-  --c-on-accent: #ffffff;
+  --accent: #7c5cff;
+  --accent2: #22d3ee;
+  --c-bg: #fafafa;
+  --c-surface: #ffffff;
+  --c-raised: #f3f3f7;
+  --c-ink: #0b0b12;
+  --c-muted: #55576b;
+  --c-line: #e4e4ec;
+  --c-accent-text: color-mix(in oklab, var(--accent) 72%, black);
+  --c-grid: rgba(11, 11, 18, 0.045);
+  --glow-strength: 0.18;
   color-scheme: light;
 }
 .dark {
-  --c-bg: #0b1120;
-  --c-surface: #111a2e;
-  --c-ink: #e2e8f0;
-  --c-muted: #a3b1c6;
-  --c-line: #23304a;
-  --c-accent: color-mix(in oklab, var(--accent) 35%, white);
-  --c-accent-strong: color-mix(in oklab, var(--accent) 20%, white);
-  --c-on-accent: #0b1120;
+  --c-bg: #07080d;
+  --c-surface: #0d0f17;
+  --c-raised: #141724;
+  --c-ink: #eef0f6;
+  --c-muted: #9b9fb4;
+  --c-line: rgba(255, 255, 255, 0.09);
+  --c-accent-text: color-mix(in oklab, var(--accent) 62%, white);
+  --c-grid: rgba(255, 255, 255, 0.035);
+  --glow-strength: 0.32;
   color-scheme: dark;
 }
 
 @theme inline {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
   --color-bg: var(--c-bg);
   --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
   --color-ink: var(--c-ink);
   --color-muted: var(--c-muted);
   --color-line: var(--c-line);
-  --color-accent: var(--c-accent);
-  --color-accent-strong: var(--c-accent-strong);
-  --color-on-accent: var(--c-on-accent);
+  --color-accent: var(--accent);
+  --color-accent2: var(--accent2);
+  --color-accent-text: var(--c-accent-text);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; overflow-x: clip; }
+body { overflow-x: clip; }
+body { @apply bg-bg font-sans text-ink antialiased; text-rendering: optimizeLegibility; }
+::selection { background: color-mix(in oklab, var(--accent) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--c-accent-text); outline-offset: 3px; border-radius: 6px; }
+
+/* Blueprint grid behind the whole page, fading out towards the bottom of the viewport */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Soft gradient lights in the hero */
+.aurora { position: absolute; border-radius: 9999px; filter: blur(80px); opacity: var(--glow-strength); pointer-events: none; }
+.aurora-1 { background: var(--accent); animation: drift 18s ease-in-out infinite alternate; }
+.aurora-2 { background: var(--accent2); animation: drift 22s ease-in-out infinite alternate-reverse; }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(6%, 8%, 0) scale(1.15); }
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent2) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.dark .text-gradient { background: linear-gradient(100deg, color-mix(in oklab, var(--accent) 70%, white), var(--accent2)); -webkit-background-clip: text; background-clip: text; }
+.border-gradient {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--c-surface), var(--c-surface)) padding-box,
+    linear-gradient(135deg, color-mix(in oklab, var(--accent) 70%, transparent), var(--c-line) 40%, var(--c-line) 60%, color-mix(in oklab, var(--accent2) 70%, transparent)) border-box;
+}
+
+/* Cursor spotlight on cards (position set by a tiny script) */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--accent) 14%, transparent), transparent 60%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Animated data flow in project diagrams */
+.flow-line { stroke-dasharray: 4 6; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -20; } }
+
+/* Reveal on scroll (only when JS runs, so content is never hidden without it) */
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.js [data-reveal].is-visible { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
 }
-body { @apply bg-bg font-sans text-ink antialiased; }
-:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 
 /* Markdown in custom sections */
 .prose-custom > * + * { margin-top: 1rem; }
-.prose-custom a { color: var(--c-accent); text-decoration: underline; }
+.prose-custom a { color: var(--c-accent-text); text-decoration: underline; }
 .prose-custom ul { list-style: disc; padding-left: 1.25rem; }
 .prose-custom ol { list-style: decimal; padding-left: 1.25rem; }
 .prose-custom h3 { font-weight: 600; font-size: 1.125rem; }

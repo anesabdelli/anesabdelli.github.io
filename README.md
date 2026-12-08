@@ -9,10 +9,10 @@ Built with [Astro](https://astro.build), TypeScript and Tailwind CSS. Static sit
 Everything lives in `src/content/`. Edit on github.com (open the file, click the pencil, "Commit changes") or locally, then push to `main`. The site rebuilds and goes live in about two minutes. If you make a typo in a file, the build fails, the old site stays online, and the Actions tab tells you which field is wrong.
 
 - **Change a link (GitHub, LinkedIn, email):** `site.yaml` → `links` (and `email`).
-- **Change title, availability, about text:** `site.yaml`.
+- **Change title, hero sentence (`aboutLead`), about text, colours (`theme`):** `site.yaml`.
 - **Hide or show a whole section:** `site.yaml` → `sections` → `enabled: false/true`.
 - **Reorder sections:** move the lines in `site.yaml` → `sections`.
-- **Add a project:** copy a block in `projects.yaml`, give it a new `id`, fill the fields. `featured: true` puts it in the big cards. Screenshot goes in `public/images/projects/` and its path in `image`.
+- **Add a project:** copy a block in `projects.yaml`, give it a new `id`, fill the fields. `featured: true` puts it in the big cards (the first featured project gets the wide card). `flow` lists the boxes of the architecture diagram drawn on the card, left to right. To show a picture instead, put it in `public/images/projects/` and its path in `image`.
 - **Hide a project without deleting it:** `visible: false`. **Delete it:** remove its block.
 - **Add a job / degree:** copy a block in `experience.yaml` / `education.yaml`. Dates are `"YYYY-MM"` (experience) or `"YYYY"` (education), and `end: present` for a current job.
 - **Add skills:** `skills.yaml`, add to `items` or add a new group.
@@ -29,6 +29,7 @@ npm run dev        # http://localhost:4321
 npm run build      # production build in dist/
 npm run check      # type and content checks
 npx playwright test   # smoke tests (run `npx playwright install chromium` once first)
+node scripts/og-image.mjs   # regenerate the social preview image from site.yaml
 ```
 
 ## Project structure
